@@ -18,11 +18,12 @@
 /* LIFT — Apps Script 화면을 이 페이지 안에 띄워서 위쪽 「Google Apps Script 사용자가 만든 앱」 경고 띠 없이 보여 줌.
    주소(배포 ID · 링크 키)는 # 뒤에만 있어서 GitHub로 전달되지 않고, 이 저장소에도 들어 있지 않음. */
 html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff;opacity:0;transition:opacity .35s ease}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:transparent;opacity:0;transition:opacity .18s ease}
 #app.on{opacity:1}
 #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(900px 520px at 70% -10%,rgba(201,166,107,.13),transparent 60%),#0F1115;transition:opacity .45s ease;z-index:2;
   font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#CFCBC1;-webkit-font-smoothing:antialiased;word-break:keep-all;text-align:center;padding:24px}
-#splash.off{opacity:0;pointer-events:none}
+#splash.off,#splash.wait{opacity:0;pointer-events:none}
+#splash.wait{transition:none}
 #splash img{width:min(220px,46vw);height:auto}
 .bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
 .bar:after{content:'';position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#C9A66B,transparent);animation:mv 1.2s ease-in-out infinite}
@@ -32,7 +33,7 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="splash"><img src="lift-logo-white.png" alt="LIFT · Living In Faith Together"><div class="bar" id="bar"></div><div class="msg" id="msg"></div></div>
+<div id="splash" class="wait"><img src="lift-logo-white.png" alt="LIFT · Living In Faith Together"><div class="bar" id="bar"></div><div class="msg" id="msg"></div></div>
 <iframe id="app" title="LIFT" allow="clipboard-read; clipboard-write; web-share; fullscreen; camera; screen-wake-lock" allowfullscreen referrerpolicy="no-referrer"></iframe>
 <script>
 (function () {
@@ -72,6 +73,7 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
     document.getElementById('ati').href = 'icons/' + meta.i + '-180.png';
     document.querySelector('meta[name=theme-color]').content = meta.c;
     if (!x) {
+      splash.classList.remove('wait', 'off');
       document.getElementById('bar').style.display = 'none';
       document.getElementById('msg').innerHTML = '<b>주소가 필요합니다</b><br>재적부 스프레드시트 메뉴 「웹페이지 주소 보기」에서 받은 링크로 열어 주세요.';
       return;
@@ -80,12 +82,21 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
     Object.keys(p).forEach(function (k) { if (k !== 'x' && p[k] !== '') q.push(encodeURIComponent(k) + '=' + encodeURIComponent(p[k])); });
     var src = 'https://script.google.com/macros/s/' + x + '/exec' + (q.length ? '?' + q.join('&') : '');
     if (frame.getAttribute('src') === src) return;
-    splash.classList.remove('off'); frame.classList.remove('on');
-    frame.onload = function () { frame.classList.add('on'); setTimeout(function () { splash.classList.add('off'); }, 150); };
+    // 로딩 화면은 바로 띄우지 않음 — 0.8초 안에 열리면 로고 화면 없이 바로 보임
+    var gen = ++seq; ready = false;
+    splash.classList.remove('off'); splash.classList.add('wait'); frame.classList.remove('on');
+    setTimeout(function () { if (gen === seq && !ready) splash.classList.remove('wait'); }, 800);
+    frame.onload = reveal;
     frame.src = src;
     // 오래 걸리면 안내
     setTimeout(function () { if (!splash.classList.contains('off')) document.getElementById('msg').textContent = '불러오는 중… 인터넷 연결을 확인해 주세요.'; }, 12000);
   }
+  // 페이지가 「다 그려졌어요」라고 알려 주면(구글 서버 화면) 다 기다리지 않고 바로 보여 줌
+  var seq = 0, ready = false;
+  function reveal() { if (ready) return; ready = true; frame.classList.add('on'); splash.classList.add('off'); }
+  addEventListener('message', function (e) {
+    if (e.data && e.data.lift === 'ready' && /(^|\.)googleusercontent\.com$|^script\.google\.com$/.test(String(e.origin).replace(/^https:\/\//, ''))) reveal();
+  });
   addEventListener('hashchange', show);
   show();
 })();
