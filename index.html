@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LIFT</title>
+<link id="ico" rel="icon" href="icons/directory-64.png">
+<link id="ati" rel="apple-touch-icon" href="icons/directory-180.png">
+<style>
+/* LIFT — Apps Script 화면을 이 페이지 안에 띄워서 위쪽 「Google Apps Script 사용자가 만든 앱」 경고 띠 없이 보여 줌.
+   주소(배포 ID · 링크 키)는 # 뒤에만 있어서 GitHub로 전달되지 않고, 이 저장소에도 들어 있지 않음. */
+html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff;opacity:0;transition:opacity .35s ease}
+#app.on{opacity:1}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(900px 520px at 70% -10%,rgba(201,166,107,.13),transparent 60%),#0F1115;transition:opacity .45s ease;z-index:2;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#CFCBC1;-webkit-font-smoothing:antialiased;word-break:keep-all;text-align:center;padding:24px}
+#splash.off{opacity:0;pointer-events:none}
+#splash img{width:min(220px,46vw);height:auto}
+.bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.bar:after{content:'';position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#C9A66B,transparent);animation:mv 1.2s ease-in-out infinite}
+@keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.msg{font-size:15px;line-height:1.6;max-width:360px;color:#8F8C85}
+.msg b{color:#F5F2EA}
+</style>
+</head>
+<body>
+<div id="splash"><img src="lift-logo-white.png" alt="LIFT · Living In Faith Together"><div class="bar" id="bar"></div><div class="msg" id="msg"></div></div>
+<iframe id="app" title="LIFT" allow="clipboard-read; clipboard-write; web-share; fullscreen; camera; screen-wake-lock" allowfullscreen referrerpolicy="no-referrer"></iframe>
+<script>
+(function () {
+  var PAGES = {
+    '':         { t: 'LIFT 등록카드',   i: 'register',   c: '#20357F' },
+    register:   { t: 'LIFT 등록카드',   i: 'register',   c: '#20357F' },
+    attendance: { t: 'LIFT 출석',       i: 'attendance', c: '#0C6B45' },
+    directory:  { t: 'LIFT 재적부',     i: 'directory',  c: '#1A1D24' },
+    minutes:    { t: 'LIFT 회의록',     i: 'minutes',    c: '#3B27B8' },
+    tv:         { t: 'LIFT TV',         i: 'tv',         c: '#0F1115' },
+    duty:       { t: 'LIFT 당번 관리',  i: 'duty',       c: '#1B1E24' },
+  };
+  var frame = document.getElementById('app'), splash = document.getElementById('splash');
+  var STORE = 'lift.exec';
+
+  function params() {
+    var h = location.hash.replace(/^#/, '') || location.search.replace(/^\?/, '');
+    var o = {};
+    h.split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); var k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i)); o[k] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); });
+    return o;
+  }
+  function show() {
+    var p = params();
+    var x = /^[\w-]{20,120}$/.test(p.x || '') ? p.x : '';
+    try { if (x) localStorage.setItem(STORE, x); else x = localStorage.getItem(STORE) || ''; } catch (e) { /* 없음 */ }
+    var page = String(p.page || p.p || '').toLowerCase();
+    var meta = PAGES[page] || PAGES[''];
+    document.title = meta.t;
+    document.getElementById('ico').href = 'icons/' + meta.i + '-64.png';
+    document.getElementById('ati').href = 'icons/' + meta.i + '-180.png';
+    document.querySelector('meta[name=theme-color]').content = meta.c;
+    if (!x) {
+      document.getElementById('bar').style.display = 'none';
+      document.getElementById('msg').innerHTML = '<b>주소가 필요합니다</b><br>재적부 스프레드시트 메뉴 「웹페이지 주소 보기」에서 받은 링크로 열어 주세요.';
+      return;
+    }
+    var q = [];
+    Object.keys(p).forEach(function (k) { if (k !== 'x' && p[k] !== '') q.push(encodeURIComponent(k) + '=' + encodeURIComponent(p[k])); });
+    var src = 'https://script.google.com/macros/s/' + x + '/exec' + (q.length ? '?' + q.join('&') : '');
+    if (frame.getAttribute('src') === src) return;
+    splash.classList.remove('off'); frame.classList.remove('on');
+    frame.onload = function () { frame.classList.add('on'); setTimeout(function () { splash.classList.add('off'); }, 150); };
+    frame.src = src;
+    // 오래 걸리면 안내
+    setTimeout(function () { if (!splash.classList.contains('off')) document.getElementById('msg').textContent = '불러오는 중… 인터넷 연결을 확인해 주세요.'; }, 12000);
+  }
+  addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
