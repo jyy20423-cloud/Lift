@@ -42,12 +42,19 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
     minutes:    { t: 'LIFT 회의록',     i: 'minutes',    c: '#3B27B8' },
     tv:         { t: 'LIFT TV',         i: 'tv',         c: '#0F1115' },
     duty:       { t: 'LIFT 당번 관리',  i: 'duty',       c: '#1B1E24' },
+    bulletin:   { t: 'LIFT 주보',       i: 'bulletin',   c: '#151514' },
+    b:          { t: 'LIFT 주보',       i: 'bulletin',   c: '#151514' },
+    admin:      { t: 'LIFT 주보 관리',  i: 'admin',      c: '#0C4F5C' },
+    leaders:    { t: 'LIFT Leaders',    i: 'leaders',    c: '#1F3A5F' },
+    ride:       { t: 'LIFT 라이드 신청', i: 'ride',      c: '#D2540F' },
+    rides:      { t: 'LIFT 라이드 배정', i: 'rides',     c: '#55641A' },
   };
   var frame = document.getElementById('app'), splash = document.getElementById('splash');
   var STORE = 'lift.exec';
 
   function params() {
-    var h = location.hash.replace(/^#/, '') || location.search.replace(/^\?/, '');
+    // 「#x=…&page=bulletin?page=ride&id=…」처럼 ? 가 섞여도 읽음 (뒤에 나온 값이 이김)
+    var h = (location.hash.replace(/^#/, '') || location.search.replace(/^\?/, '')).replace(/\?/g, '&');
     var o = {};
     h.split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); var k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i)); o[k] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); });
     return o;
