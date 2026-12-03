@@ -28,13 +28,12 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
 .bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
 .bar:after{content:'';position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#C9A66B,transparent);animation:mv 1.2s ease-in-out infinite}
 @keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-.nm{font-size:26px;font-weight:700;letter-spacing:-.01em;color:#F5F2EA}
 .msg{font-size:15px;line-height:1.6;max-width:360px;color:#8F8C85}
 .msg b{color:#F5F2EA}
 </style>
 </head>
 <body>
-<div id="splash" class="wait"><img src="lift-logo-white.png" alt="LIFT · Living In Faith Together"><div class="nm" id="nm" style="display:none"></div><div class="bar" id="bar"></div><div class="msg" id="msg"></div></div>
+<div id="splash" class="wait"><img src="lift-logo-white.png" alt="LIFT · Living In Faith Together"><div class="bar" id="bar"></div><div class="msg" id="msg"></div></div>
 <iframe id="app" title="LIFT" allow="clipboard-read; clipboard-write; web-share; fullscreen; camera; screen-wake-lock" allowfullscreen referrerpolicy="no-referrer"></iframe>
 <script>
 (function () {
@@ -53,11 +52,6 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
     ride:       { t: 'LIFT 라이드 신청', i: 'ride',      c: '#D2540F' },
     rides:      { t: 'LIFT 라이드 배정', i: 'rides',     c: '#55641A' },
   };
-  // LIFT 밖의 교회 웹앱도 이 화면으로 (app=…) — 로딩 화면에 LIFT 로고 대신 이름
-  var APPS = {
-    worship: { t: '예배출석', i: 'worship', c: '#14244D' },
-    media:   { t: '협조요청', i: 'media',   c: '#3E1452' },
-  };
   var frame = document.getElementById('app'), splash = document.getElementById('splash');
   var STORE = 'lift.exec';
 
@@ -71,12 +65,9 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
   function show() {
     var p = params();
     var x = /^[\w-]{20,120}$/.test(p.x || '') ? p.x : '';
-    var app = APPS[String(p.app || '').toLowerCase()];
-    if (!app) { try { if (x) localStorage.setItem(STORE, x); else x = localStorage.getItem(STORE) || ''; } catch (e) { /* 없음 */ } }
+    try { if (x) localStorage.setItem(STORE, x); else x = localStorage.getItem(STORE) || ''; } catch (e) { /* 없음 */ }
     var page = String(p.page || p.p || '').toLowerCase();
-    var meta = app || PAGES[page] || PAGES[''];
-    var img = splash.querySelector('img'), nm = document.getElementById('nm');
-    img.style.display = app ? 'none' : ''; nm.style.display = app ? '' : 'none'; nm.textContent = app ? app.t : '';
+    var meta = PAGES[page] || PAGES[''];
     document.title = meta.t;
     document.getElementById('ico').href = 'icons/' + meta.i + '-64.png';
     document.getElementById('ati').href = 'icons/' + meta.i + '-180.png';
@@ -88,7 +79,7 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
       return;
     }
     var q = [];
-    Object.keys(p).forEach(function (k) { if (k !== 'x' && k !== 'app' && p[k] !== '') q.push(encodeURIComponent(k) + '=' + encodeURIComponent(p[k])); });
+    Object.keys(p).forEach(function (k) { if (k !== 'x' && p[k] !== '') q.push(encodeURIComponent(k) + '=' + encodeURIComponent(p[k])); });
     var src = 'https://script.google.com/macros/s/' + x + '/exec' + (q.length ? '?' + q.join('&') : '');
     if (frame.getAttribute('src') === src) return;
     // 로딩 화면은 바로 띄우지 않음 — 0.8초 안에 열리면 로고 화면 없이 바로 보임
