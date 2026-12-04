@@ -72,7 +72,6 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
     document.getElementById('ico').href = 'icons/' + meta.i + '-64.png';
     document.getElementById('ati').href = 'icons/' + meta.i + '-180.png';
     document.querySelector('meta[name=theme-color]').content = meta.c;
-    awake(page === 'tv');   // TV 화면은 24시간 켜 둠 (화면 꺼짐 막기)
     if (!x) {
       splash.classList.remove('wait', 'off');
       document.getElementById('bar').style.display = 'none';
@@ -92,32 +91,6 @@ html,body{margin:0;height:100%;background:#0F1115;overflow:hidden}
     // 오래 걸리면 안내
     setTimeout(function () { if (!splash.classList.contains('off')) document.getElementById('msg').textContent = '불러오는 중… 인터넷 연결을 확인해 주세요.'; }, 12000);
   }
-  /* ── 화면 꺼짐 막기 (TV): ① 화면 켜짐 유지(Wake Lock) ② 안 되는 기기는 아주 작은 검은 영상을 계속 재생 ── */
-  var AW = { on: false, lock: null, vid: null };
-  function awake(on) {
-    AW.on = on;
-    if (!on) { try { if (AW.lock) AW.lock.release(); } catch (e) { /* 없음 */ } AW.lock = null; if (AW.vid) { AW.vid.pause(); AW.vid.remove(); AW.vid = null; } return; }
-    lockNow();
-    if (!AW.vid) {
-      var v = document.createElement('video');
-      v.muted = true; v.loop = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true');
-      v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
-      v.innerHTML = '<source src="keep-awake.webm" type="video/webm"><source src="keep-awake.mp4" type="video/mp4">';
-      document.body.appendChild(v); AW.vid = v;
-    }
-    playVid();
-  }
-  function lockNow() {
-    if (!AW.on || AW.lock || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
-    navigator.wakeLock.request('screen').then(function (l) {
-      AW.lock = l; l.addEventListener('release', function () { AW.lock = null; });
-    }).catch(function () { /* 이 기기는 안 됨 → 영상으로 */ });
-  }
-  function playVid() { if (AW.vid) { var r = AW.vid.play(); if (r && r.catch) r.catch(function () { /* 첫 터치 때 다시 */ }); } }
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { lockNow(); playVid(); } });
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { lockNow(); playVid(); }, { passive: true }); });
-  setInterval(function () { if (AW.on) { lockNow(); playVid(); } }, 60000);   // 1분마다 확인 (풀렸으면 다시)
-
   // TV가 「새로 고쳐 주세요」라고 하면(매일 새벽 4시 새 버전) 이 화면에서 다시 불러옴 — 안쪽에서 새로고침하면 검은 화면이 될 수 있음
   addEventListener('message', function (e) {
     if (!e.data || e.data.lift !== 'reload') return;
