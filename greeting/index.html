@@ -14,13 +14,14 @@
 <meta name="robots" content="noindex">
 <link rel="preload" href="fonts/display-i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"GDisplay";src:url(fonts/display.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"GDisplay";src:url(fonts/display-i.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 @font-face{font-family:"GSans";src:url(fonts/sans.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"GSerif";src:url(fonts/serif.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"GPen";src:url(fonts/pen.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"GHand";src:url(fonts/hand.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{
   --cream:#FDFBF7; --paper:#FFFFFF; --red:#D93829; --green:#14452F; --gold:#D4AF37; --gold-ink:#8A6A12; --ink:#1D2A23; --soft:#55635B;
@@ -75,42 +76,38 @@ body.opening .rig{transition:transform 1.1s cubic-bezier(.5,0,.2,1);transform:ro
 /* ───────── 편지 ───────── */
 #letter{position:fixed;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity 1s ease .5s;scrollbar-width:thin;scrollbar-color:rgba(20,69,47,.35) transparent}
 body.open #letter{opacity:1;visibility:visible}
-.wrap{max-width:560px;margin:0 auto;padding:calc(var(--sat) + 20px) 24px 0}
-.hero{position:relative;padding-top:8px}
-.hero .mast{max-width:none;margin-right:50px}
-.kick{margin-top:22px;font-family:var(--disp);font-style:italic;font-weight:500;font-size:calc(clamp(58px,19vw,104px) * var(--tz,1));line-height:.86;color:var(--red);letter-spacing:-.02em}
-.kick b{display:block;font-family:var(--sans);font-style:normal;font-weight:900;font-size:.42em;line-height:1;letter-spacing:.05em;color:var(--green);margin-top:.28em}
-.still{display:block;width:100%;height:auto;margin-top:20px}
+.wrap{max-width:520px;margin:0 auto;padding:calc(var(--sat) + 26px) 16px calc(var(--sab) + 40px)}
+/* 카드 속지: 종이 한 장에 손으로 쓴 편지 */
+.paper{position:relative;isolation:isolate;overflow:hidden;background:var(--paper);border-radius:6px;padding:34px 26px 40px;transform:rotate(-.5deg);
+  box-shadow:0 0 0 1px rgba(20,69,47,.07),0 2px 3px rgba(20,69,47,.08),0 22px 40px -18px rgba(20,69,47,.35);
+  background-image:repeating-linear-gradient(0deg,rgba(20,69,47,.022) 0 1px,rgba(255,255,255,0) 1px 4px),radial-gradient(120% 80% at 20% 0%,#FFFFFF,#FBF7EE)}
+.paper:before{content:"";position:absolute;inset:11px;border:1px solid rgba(212,175,55,.8);border-radius:3px;pointer-events:none}
+.still{display:block;width:62%;max-width:230px;height:auto;margin:6px auto 0}
 .s-ball{transform-origin:262px 40px;animation:sway 5s ease-in-out infinite}
 .s-ball2{transform-origin:338px 40px;animation:sway 3.8s ease-in-out -1s infinite}
 .s-star{transform-origin:118px 30px;animation:tw 3.2s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes tw{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-.title{margin-top:34px;font-family:var(--serif);font-weight:700;font-size:calc(clamp(27px,7.6vw,38px) * var(--tz,1));line-height:1.32;color:var(--ink);text-wrap:balance}
-.title em{display:block;margin-top:.5em;font-family:var(--disp);font-style:italic;font-weight:500;font-size:.66em;line-height:1.25;color:var(--green)}
-.body{padding:44px 0 0}
-.blk{padding:0 0 40px;display:grid;gap:14px}
-.blk+.blk{border-top:1px solid rgba(20,69,47,.16);padding-top:40px}
-.ko{font-size:calc(clamp(17px,4.6vw,19px) * var(--tz,1));line-height:1.86;font-weight:500;color:var(--ink)}
-.en{font-family:var(--sans);font-size:calc(clamp(13.5px,3.6vw,15px) * var(--tz,1));line-height:1.66;font-weight:400;color:#3F5A4C}
-.pull{margin:4px 0 44px;padding:30px 26px;background:var(--red);color:var(--cream);border-radius:10px}
-.pull p{font-family:var(--serif);font-weight:700;font-size:calc(clamp(21px,5.8vw,27px) * var(--tz,1));line-height:1.5;text-wrap:balance}
-.pull span{display:block;margin-top:.8em;font-family:var(--disp);font-style:italic;font-size:calc(clamp(16px,4.4vw,19px) * var(--tz,1));line-height:1.4;color:#FFE9D6}
-.fin{position:relative;overflow:hidden;isolation:isolate;margin-top:8px;padding:44px 22px calc(var(--sab) + 90px);background:var(--green);color:var(--cream);text-align:center;border-radius:26px 26px 0 0}
+.mc{margin-top:16px;text-align:center;font-family:var(--disp);font-style:italic;font-weight:500;font-size:calc(clamp(38px,11.5vw,52px) * var(--tz,1));line-height:1;color:var(--red)}
+.mc b{display:block;margin-top:.55em;font-family:var(--sans);font-style:normal;font-weight:800;font-size:.25em;letter-spacing:.18em;color:var(--green)}
+.rulegold{width:44px;height:1px;background:var(--gold);margin:24px auto 22px}
+/* 손글씨 본문 */
+.note-body{font-family:"GPen",var(--serif);font-size:calc(clamp(25px,7vw,30px) * var(--tz,1));line-height:1.52;color:#22352B;letter-spacing:.01em}
+.note-body p{margin:0 0 .85em}
+.note-body .em{color:var(--red)}
+.js .note-body p{opacity:0;transform:translateY(8px)}
+.js .note-body p.on{opacity:1;transform:none;transition:opacity 1.1s ease,transform 1.1s ease}
+.close{position:relative;margin-top:26px;padding-top:6px;text-align:right}
+.close .love{font-family:"GPen",var(--serif);font-size:calc(clamp(25px,7vw,30px) * var(--tz,1));color:#22352B}
 /* 이름 뒤에 흐리게 깔리는 사진 */
-.fin .ghost{position:absolute;z-index:-1;left:50%;bottom:0;width:min(118%,600px);height:auto;transform:translateX(-50%);opacity:.3;filter:blur(3px) grayscale(.35);-webkit-mask-image:linear-gradient(180deg,#000 50%,rgba(0,0,0,0) 96%);mask-image:linear-gradient(180deg,#000 50%,rgba(0,0,0,0) 96%);pointer-events:none}
-.fin .mc{font-family:var(--disp);font-style:italic;font-weight:500;font-size:calc(clamp(40px,12vw,62px) * var(--tz,1));line-height:1;color:var(--cream)}
-.fin .mc b{display:block;margin-top:.5em;font-family:var(--sans);font-style:normal;font-weight:800;font-size:.27em;letter-spacing:.16em;color:var(--gold)}
-.fin .love{margin-top:34px;font-size:calc(clamp(17px,4.6vw,19px) * var(--tz,1));font-weight:500}
-.fin .love em{display:block;margin-top:.3em;font-family:var(--disp);font-style:italic;font-size:.95em;color:#E8DDBF}
+.ghost{position:absolute;z-index:-1;right:-6%;bottom:-40px;width:min(92%,430px);height:auto;opacity:.17;filter:blur(2px) grayscale(.5);-webkit-mask-image:radial-gradient(70% 70% at 55% 45%,#000 45%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(70% 70% at 55% 45%,#000 45%,rgba(0,0,0,0) 100%);pointer-events:none}
 /* 서명: 붓으로 쓰듯 한 글자씩 나타남 (스크립트가 안 돌면 그냥 보임) */
-#sign{display:block;width:max-content;max-width:100%;margin:26px auto 0;font-family:"GHand",var(--serif);font-weight:400;font-size:calc(clamp(44px,13vw,62px) * var(--tz,1));line-height:1.15;color:#FFF6DE;white-space:nowrap;transform:rotate(-4deg) skewX(-6deg)}
+#sign{display:block;width:max-content;max-width:100%;margin:10px 0 0 auto;font-family:"GHand",var(--serif);font-weight:400;font-size:calc(clamp(46px,13.5vw,62px) * var(--tz,1));line-height:1.15;color:var(--green);white-space:nowrap;transform:rotate(-4deg) skewX(-6deg);transform-origin:100% 60%}
 #sign span{display:inline-block;white-space:pre}
 .js #sign span{clip-path:inset(-25% 105% -25% -10%)}
 .js #sign.on span{clip-path:inset(-25% -10% -25% -10%);transition:clip-path .5s cubic-bezier(.45,.05,.3,1);transition-delay:calc(var(--i) * .34s + .2s)}
-.sign-en{margin-top:10px;font-family:var(--sans);font-size:calc(12.5px * var(--tz,1));letter-spacing:.04em;color:#CFE0D3}
-#top{margin-top:38px;font-family:var(--sans);font-weight:700;font-size:calc(13px * var(--tz,1));color:var(--green);background:var(--cream);border-radius:40px;padding:.8em 1.5em}
-#top em{font-family:var(--disp);font-style:italic;font-weight:500;font-size:1.12em;margin-left:.5em}
+.after{margin-top:30px;text-align:center}
+#top{font-family:var(--sans);font-weight:700;font-size:calc(13px * var(--tz,1));color:var(--cream);background:var(--green);border-radius:40px;padding:.8em 1.5em}
 
 /* ───────── 버튼 ───────── */
 .fab{position:fixed;right:12px;z-index:7;width:42px;height:42px;border-radius:50%;display:none;place-items:center;color:var(--green);background:rgba(253,251,247,.86);box-shadow:0 0 0 1px rgba(20,69,47,.16)}
@@ -126,16 +123,11 @@ body.open .fab{display:grid}
 #toast{position:fixed;left:50%;bottom:calc(var(--sab) + 76px);transform:translateX(-50%);z-index:9;max-width:86vw;font-family:var(--sans);font-size:calc(13px * var(--tz,1));line-height:1.5;color:#fff;background:rgba(20,30,24,.94);padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.on{opacity:1}
 
-@media (min-width:900px){
-  .wrap{max-width:980px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:64px;align-items:start}
-  .hero{padding-bottom:30px}
-  .body{padding-top:120px}
-  .fin{grid-column:1/-1}
-  .kick{font-size:calc(96px * var(--tz,1))}
-}
+@media (min-width:700px){.wrap{max-width:560px;padding-top:48px}.paper{padding:48px 46px 52px}}
 @media (prefers-reduced-motion:reduce){
   .card,.sheen,.s-ball,.s-ball2,.s-star{animation:none}
   .js #sign span,.js #sign.on span{clip-path:none;transition:none}
+  .js .note-body p{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -166,9 +158,7 @@ body.open .fab{display:grid}
 
 <main id="letter">
   <div class="wrap">
-    <header class="hero">
-      <div class="mast" aria-hidden="true"><span>Holiday <b>Edition</b></span><span>Christmas 2026</span></div>
-      <p class="kick" lang="en">Thank<br>you<b>FOR THIS YEAR</b></p>
+    <article class="paper">
       <svg class="still" viewBox="0 0 400 250" role="img" aria-label="성탄 장식 그림">
         <rect x="0" y="0" width="400" height="250" rx="8" fill="#14452F"/>
         <path d="M0 204h400v38a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#0F3725"/>
@@ -178,44 +168,22 @@ body.open .fab{display:grid}
         <g class="s-ball2"><path d="M338 40v30" stroke="#D4AF37" stroke-width="1.5"/><circle cx="338" cy="88" r="18" fill="#D4AF37"/></g>
         <g fill="#FDFBF7" opacity=".9"><circle cx="30" cy="40" r="2.5"/><circle cx="196" cy="70" r="2"/><circle cx="212" cy="26" r="3"/><circle cx="372" cy="150" r="2.5"/><circle cx="44" cy="120" r="2"/><circle cx="318" cy="208" r="2"/><circle cx="190" cy="180" r="2.5"/></g>
       </svg>
-      <h1 class="title">한 해의 감사를 전합니다<em lang="en">With gratitude, as the year comes to a close</em></h1>
-    </header>
-
-    <div class="body">
-      <section class="blk">
-        <p class="ko">2026년 한 해가 이제 며칠 남지 않았습니다. 2027년이 새롭게 다가옵니다.</p>
-        <p class="en" lang="en">Only a few days of 2026 remain, and 2027 is on its way.</p>
-      </section>
-      <section class="blk">
-        <p class="ko">2026년을 돌아보면 어려웠던 순간에도, 힘들었던 순간에도 늘 하나님이 보내 주신 많은 분들이 계셨던 것 같습니다. 그분들이 계셨기 때문에 여기까지 올 수 있었습니다. 진심으로 감사드립니다.</p>
-        <p class="en" lang="en">Looking back on 2026, even in the difficult and weary moments, there were always people God had sent. Because of them, I was able to come this far. Thank you, sincerely.</p>
-      </section>
-      <section class="blk">
-        <p class="ko">올 한 해 기쁜 일도 있으셨겠지만 마음 아프고 지치는 날도 있으셨을 것 같습니다. 그 모든 날에 예수님이 함께 계셨고, 지금도 함께 계신다는 것이 위로가 되시기를 바랍니다.</p>
-        <p class="en" lang="en">This year surely held joys, and also days of heartache and weariness. I hope it comforts you that Jesus was with you through every one of those days, and is with you now.</p>
-      </section>
-      <div class="pull">
-        <p>우리에게 오신 예수님이 새해의 길도 함께 걸어 주실 것을 믿습니다.</p>
-        <span lang="en">I believe that Jesus, who came to us, will walk the road of the new year with us too.</span>
-      </div>
-      <section class="blk">
-        <p class="ko">새해에 어떤 일이 있을지는 알 수 없지만, 그래서 다시 용기를 내고 새 소망으로 2027년을 시작하셨으면 좋겠습니다.</p>
-        <p class="en" lang="en">We cannot know what the new year holds. Even so, I hope you will take courage again and begin 2027 with new hope.</p>
-      </section>
-      <section class="blk">
-        <p class="ko">새해에도 늘 강건하시고, 가정과 하시는 모든 일 위에 하나님의 은혜와 평강이 가득하시기를 기도합니다.</p>
-        <p class="en" lang="en">I pray that you stay in good health, and that God's grace and peace fill your home and everything you do.</p>
-      </section>
-    </div>
-
-    <footer class="fin" id="fin">
-      <img class="ghost" src="me.webp" width="900" height="764" alt="" aria-hidden="true">
       <p class="mc" lang="en">Merry Christmas<b>&amp; HAPPY NEW YEAR</b></p>
-      <p class="love">감사하고 축복합니다.<em lang="en">With gratitude and blessings,</em></p>
-      <p id="sign" aria-label="양주열 목사 올림">양주열 목사 올림</p>
-      <p class="sign-en" lang="en">Pastor Joseph J. Yang</p>
-      <button id="top" type="button">처음으로<em lang="en">Back to top</em></button>
-    </footer>
+      <div class="rulegold"></div>
+      <div class="note-body">
+        <p>2026년 한 해가 이제 며칠 남지 않았습니다. 2027년이 새롭게 다가옵니다.</p>
+        <p>2026년을 돌아보면 어려웠던 순간에도, 힘들었던 순간에도 늘 하나님이 보내 주신 많은 분들이 계셨던 것 같습니다. 그분들이 계셨기 때문에 여기까지 올 수 있었습니다. <span class="em">진심으로 감사드립니다.</span></p>
+        <p>올 한 해 기쁜 일도 있으셨겠지만 마음 아프고 지치는 날도 있으셨을 것 같습니다. 그 모든 날에 예수님이 함께 계셨고, 지금도 함께 계신다는 것이 위로가 되시기를 바랍니다.</p>
+        <p>새해에 어떤 일이 있을지는 알 수 없지만 우리에게 오신 예수님이 그 길도 함께 걸어 주실 것을 믿습니다. 그래서 다시 용기를 내고, 새 소망으로 2027년을 시작하셨으면 좋겠습니다.</p>
+        <p>새해에도 늘 강건하시고, 가정과 하시는 모든 일 위에 하나님의 은혜와 평강이 가득하시기를 기도합니다.</p>
+      </div>
+      <div class="close">
+        <img class="ghost" src="me.webp" width="900" height="764" alt="" aria-hidden="true">
+        <p class="love">감사하고 축복합니다.</p>
+        <p id="sign" aria-label="양주열 목사 올림">양주열 목사 올림</p>
+      </div>
+    </article>
+    <p class="after"><button id="top" type="button">처음으로</button></p>
   </div>
 </main>
 
@@ -236,7 +204,7 @@ body.open .fab{display:grid}
 (function () {
 'use strict';
 document.documentElement.classList.add('js');
-var VER = 2;
+var VER = 3;
 var KAKAO_KEY = '466a37b0adbe964cb00bb586a67b2444';
 var KAKAO_SDK = { src: 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js', integrity: 'sha384-BGX7Wb16GmRFagri4bLJV2DgipVZaU2AI812GZtHtHzzDQJnfHasDXN5houxv45w' };
 var CARD_URL = 'https://jyy20423-cloud.github.io/Lift/greeting/';
@@ -304,12 +272,14 @@ function autoScroll(dt, now) {
 /* 서명: 화면에 들어오면 한 글자씩 써짐 */
 var signEl = $('sign'), signed = false;
 (function () { var t = signEl.textContent, i; signEl.textContent = ''; for (i = 0; i < t.length; i++) { var s = document.createElement('span'); s.textContent = t[i]; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); signEl.appendChild(s); } })();
+var paras = [].slice.call(document.querySelectorAll('.note-body p'));
+function checkParas() { if (!started) return; for (var i = 0; i < paras.length; i++) { if (!paras[i]._on && paras[i].getBoundingClientRect().top < H * .86) { paras[i]._on = true; paras[i].classList.add('on'); } } }
 function checkSign() { if (signed || !started) return; var r = signEl.getBoundingClientRect(); if (r.top < H * .82 && r.bottom > 0) { signed = true; signEl.classList.add('on'); } }
 
 var last = 0;
 function loop(now) {
   var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; T += dt;
-  autoScroll(dt, now); draw(dt); checkSign();
+  autoScroll(dt, now); draw(dt); checkParas(); checkSign();
   requestAnimationFrame(loop);
 }
 
