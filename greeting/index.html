@@ -300,7 +300,7 @@ body.sharing .fab{right:auto;left:12px}
 (function () {
 'use strict';
 document.documentElement.classList.add('js');
-var VER = 12;
+var VER = 13;
 var KAKAO_KEY = '9a787ecbf3859a84b07a934fafeaed6d';
 var KAKAO_SDK = { src: 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js', integrity: 'sha384-BGX7Wb16GmRFagri4bLJV2DgipVZaU2AI812GZtHtHzzDQJnfHasDXN5houxv45w' };
 var CARD_URL = 'https://jyy20423-cloud.github.io/Lift/greeting/';
@@ -410,7 +410,7 @@ function loop(now) {
 /* ───────── 카드 열기 ───────── */
 function play() { var pr = bgm.play(); if (pr && pr.catch) pr.catch(function () {}); }
 function openCard() {
-  if (started) return; started = true; play(); auto.at = performance.now() + 8500;
+  if (started) return; started = true; play(); auto.at = performance.now() + 4500;
   document.body.classList.add('opening'); burst(1);
   setTimeout(function () { document.body.classList.add('open'); letter.scrollTop = 0; initBits(); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#D93829'; }, still ? 0 : 1080);
 }
