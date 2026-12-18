@@ -300,12 +300,22 @@ body.sharing .fab{right:auto;left:12px}
 (function () {
 'use strict';
 document.documentElement.classList.add('js');
-var VER = 15;
+var VER = 16;
 var KAKAO_KEY = '9a787ecbf3859a84b07a934fafeaed6d';
 var KAKAO_SDK = { src: 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js', integrity: 'sha384-BGX7Wb16GmRFagri4bLJV2DgipVZaU2AI812GZtHtHzzDQJnfHasDXN5houxv45w' };
 var CARD_URL = 'https://jyy20423-cloud.github.io/Lift/greeting/';
 var $ = function (id) { return document.getElementById(id); };
 var qs = new URLSearchParams(location.search);
+/* 조회수: 이름·전화 같은 개인 정보 없이, 몇 번 열렸는지만 남김 (?nocount 나 ?share 로 열면 세지 않음) */
+var COUNT_URL = 'https://script.google.com/macros/s/AKfycbwms6fIp5H9i3tQMpHK3k4J4p8AjgQyq-p84tQG-V2GWOiK5KEBa3de82bOpt3Hl9q0EQ/exec';
+var uid = '', sent = {};
+try { uid = localStorage.getItem('greet.id') || ''; if (!uid) { uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem('greet.id', uid); } } catch (e) { uid = 'x' + Math.random().toString(36).slice(2, 10); }
+function hit(ev) {
+  if (!COUNT_URL || sent[ev] || qs.has('nocount') || qs.has('share')) return; sent[ev] = 1;
+  var ua = navigator.userAgent || '';
+  var dev = (/iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'And' : 'PC') + 'v' + VER;
+  try { (new Image()).src = COUNT_URL + '?c=g&e=' + ev + '&id=' + encodeURIComponent(uid) + '&l=ko&d=' + dev + '&a=' + (/KAKAOTALK/i.test(ua) ? 'kakao' : 'web') + '&r=' + Date.now(); } catch (e) {}
+}
 var letter = $('letter'), bgm = $('bgm'), rig = $('rig'), cv = $('fx'), ctx = cv.getContext('2d');
 var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var W = 0, H = 0, DPR = 1, started = false, T = 0;
@@ -396,7 +406,7 @@ function checkParas() {
   for (var i = 0; i < paras.length; i++) { if (!paras[i]._on && paras[i].getBoundingClientRect().top < H * .84) { paras[i]._on = true; paras[i].classList.add('on'); } }
   var sy = Math.min(letter.scrollTop, H);
   if (sy !== syLast) { syLast = sy; hero.style.setProperty('--sy', sy.toFixed(1)); }
-  if (!finOn && finEl.getBoundingClientRect().top < H * .62) { finOn = true; finEl.classList.add('on'); setTimeout(function () { burst(2); }, 900); }
+  if (!finOn && finEl.getBoundingClientRect().top < H * .62) { finOn = true; finEl.classList.add('on'); hit('done'); setTimeout(function () { burst(2); }, 900); }
 }
 function checkSign() { if (signed || !started) return; var r = signEl.getBoundingClientRect(); if (r.top < H * .82 && r.bottom > 0) { signed = true; signEl.classList.add('on'); signEl.parentNode.classList.add('on'); } }
 
@@ -410,7 +420,7 @@ function loop(now) {
 /* ───────── 카드 열기 ───────── */
 function play() { var pr = bgm.play(); if (pr && pr.catch) pr.catch(function () {}); }
 function openCard() {
-  if (started) return; started = true; play(); auto.at = performance.now() + 4500;
+  if (started) return; started = true; hit('open'); play(); auto.at = performance.now() + 4500;
   document.body.classList.add('opening'); burst(1);
   setTimeout(function () { document.body.classList.add('open'); letter.scrollTop = 0; initBits(); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#D93829'; }, still ? 0 : 1080);
 }
@@ -469,7 +479,7 @@ try {
   }).catch(function () {});
 } catch (e) {}
 
-size(); initBits(); requestAnimationFrame(loop);
+size(); initBits(); requestAnimationFrame(loop); hit('view');
 window.__card = { open: openCard, info: function () { return { started: started, y: letter.scrollTop, bits: bits.length, tz: tzK }; } };
 })();
 </script>
