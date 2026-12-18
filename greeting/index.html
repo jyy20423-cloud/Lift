@@ -300,7 +300,7 @@ body.sharing .fab{right:auto;left:12px}
 (function () {
 'use strict';
 document.documentElement.classList.add('js');
-var VER = 16;
+var VER = 17;
 var KAKAO_KEY = '9a787ecbf3859a84b07a934fafeaed6d';
 var KAKAO_SDK = { src: 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js', integrity: 'sha384-BGX7Wb16GmRFagri4bLJV2DgipVZaU2AI812GZtHtHzzDQJnfHasDXN5houxv45w' };
 var CARD_URL = 'https://jyy20423-cloud.github.io/Lift/greeting/';
@@ -314,7 +314,7 @@ function hit(ev) {
   if (!COUNT_URL || sent[ev] || qs.has('nocount') || qs.has('share')) return; sent[ev] = 1;
   var ua = navigator.userAgent || '';
   var dev = (/iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'And' : 'PC') + 'v' + VER;
-  try { (new Image()).src = COUNT_URL + '?c=g&e=' + ev + '&id=' + encodeURIComponent(uid) + '&l=ko&d=' + dev + '&a=' + (/KAKAOTALK/i.test(ua) ? 'kakao' : 'web') + '&r=' + Date.now(); } catch (e) {}
+  try { (new Image()).src = COUNT_URL + '?card=g&e=' + ev + '&id=' + encodeURIComponent(uid) + '&l=ko&d=' + dev + '&a=' + (/KAKAOTALK/i.test(ua) ? 'kakao' : 'web') + '&r=' + Date.now(); } catch (e) {}
 }
 var letter = $('letter'), bgm = $('bgm'), rig = $('rig'), cv = $('fx'), ctx = cv.getContext('2d');
 var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
