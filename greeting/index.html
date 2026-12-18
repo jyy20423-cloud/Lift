@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="양주열 목사의 성탄 인사">
 <meta property="og:description" content="한 해의 감사를 전합니다">
-<meta property="og:image" content="https://jyy20423-cloud.github.io/Lift/greeting/og.jpg">
+<meta property="og:image" content="https://jyy20423-cloud.github.io/Lift/greeting/og2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#FDFBF7">
 <meta name="robots" content="noindex">
@@ -300,7 +300,7 @@ body.sharing .fab{right:auto;left:12px}
 (function () {
 'use strict';
 document.documentElement.classList.add('js');
-var VER = 13;
+var VER = 14;
 var KAKAO_KEY = '9a787ecbf3859a84b07a934fafeaed6d';
 var KAKAO_SDK = { src: 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js', integrity: 'sha384-BGX7Wb16GmRFagri4bLJV2DgipVZaU2AI812GZtHtHzzDQJnfHasDXN5houxv45w' };
 var CARD_URL = 'https://jyy20423-cloud.github.io/Lift/greeting/';
@@ -456,7 +456,7 @@ if (qs.has('share') && KAKAO_KEY) {
     if (!window.Kakao || !window.Kakao.isInitialized()) { toast('카카오 연결을 준비하는 중입니다. 잠시 뒤 다시 눌러 주세요.'); return; }
     var link = { mobileWebUrl: CARD_URL + '?v=' + VER, webUrl: CARD_URL + '?v=' + VER };
     try {
-      window.Kakao.Share.sendDefault({ objectType: 'feed', content: { title: '양주열 목사의 성탄 인사', description: '한 해의 감사를 전합니다', imageUrl: CARD_URL + 'og.jpg', imageWidth: 1200, imageHeight: 630, link: link }, buttons: [{ title: '카드 열기', link: link }] });
+      window.Kakao.Share.sendDefault({ objectType: 'feed', content: { title: '양주열 목사의 성탄 인사', description: '한 해의 감사를 전합니다', imageUrl: CARD_URL + 'og2.jpg', imageWidth: 1200, imageHeight: 630, link: link }, buttons: [{ title: '카드 열기', link: link }] });
     } catch (e) { toast('보내기를 열지 못했습니다. 다시 시도해 주세요.'); }
   });
 }
