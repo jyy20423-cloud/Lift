@@ -41,11 +41,21 @@ body{font-family:var(--ko);-webkit-font-smoothing:antialiased;-moz-osx-font-smoo
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 p,h1,h2{margin:0}
+::selection{background:rgba(201,166,107,.38);color:#FFFDF6}
+#letter{scrollbar-width:thin;scrollbar-color:rgba(201,166,107,.45) transparent}
+#letter::-webkit-scrollbar{width:5px}
+#letter::-webkit-scrollbar-thumb{background:rgba(201,166,107,.45);border-radius:5px}
+#letter::-webkit-scrollbar-track{background:transparent}
 
 #sky,#dawn,#vig,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #sky{background:radial-gradient(95% 58% at 50% -12%,#1B2947 0%,rgba(27,41,71,0) 72%),linear-gradient(180deg,#0A0F1D 0%,#080B14 55%,#05070C 100%)}
 #dawn{opacity:0;background:radial-gradient(150% 62% at 50% 106%,rgba(240,196,128,.72) 0%,rgba(196,122,74,.40) 30%,rgba(104,58,72,.18) 56%,rgba(0,0,0,0) 76%)}
 #vig{background:radial-gradient(120% 85% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+/* 공동체 사진: 흐리게 만든 파일을 작은 캔버스에 그려 화면 가득 늘림 (흐린 사진이라 작아도 표가 나지 않고 휴대폰에 가벼움) */
+#photos{position:fixed;inset:0;pointer-events:none;opacity:0}
+#photos canvas{position:absolute;inset:0;width:100%;height:100%}
+#photos:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,21,.80) 0%,rgba(8,12,21,.56) 38%,rgba(8,12,21,.62) 70%,rgba(8,12,21,.84) 100%)}
+#grain{position:fixed;inset:0;pointer-events:none;background-size:128px 128px}
 
 /* ───── 표지: 입체 카드 ───── */
 #scene{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -107,22 +117,21 @@ body.open #letter{opacity:1;visibility:visible}
 .rv{opacity:0}
 body.open .rv{animation:rv 1.7s cubic-bezier(.2,.6,.2,1) both;animation-delay:calc(var(--d,0) * 1s + 1.15s)}
 @keyframes rv{0%{opacity:0;filter:blur(10px);transform:translateY(16px)}100%{opacity:1;filter:blur(0);transform:none}}
-.t-ko{font-size:clamp(26px,7.6vw,36px);line-height:1.46;font-weight:600;letter-spacing:-.025em;color:#FBF6EA;text-shadow:0 2px 22px rgba(5,7,12,.9)}
-.t-en{margin-top:.95em;font-style:italic;font-weight:500;font-size:clamp(19px,5.5vw,25px);line-height:1.28;color:var(--champ)}
+.t-ko{text-wrap:balance;font-size:clamp(26px,7.6vw,36px);line-height:1.46;font-weight:600;letter-spacing:-.025em;color:#FBF6EA;text-shadow:0 2px 22px rgba(5,7,12,.9)}
+.t-en{text-wrap:balance;margin-top:.95em;font-style:italic;font-weight:500;font-size:clamp(19px,5.5vw,25px);line-height:1.28;color:var(--champ)}
 .hero .rule{width:44px;height:1px;margin:1.9em auto 1.2em;background:linear-gradient(90deg,rgba(201,166,107,0),#C9A66B,rgba(201,166,107,0))}
 .sub{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(15px,4.2vw,17.5px);color:var(--gold)}
-.down{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 3.4vh);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px;color:var(--mute)}
+.down{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 3.4vh);font-size:12px;color:var(--mute)}
+.down>div{display:flex;flex-direction:column;align-items:center;gap:9px;transition:opacity .6s ease}
+body.scrolled .down>div{opacity:0}
 .down em{font-family:var(--en);font-style:italic;font-size:1.2em;margin-left:.45em}
 .down i{width:1px;height:30px;background:linear-gradient(180deg,rgba(201,166,107,0),#C9A66B);animation:down 2.2s ease-in-out infinite;transform-origin:50% 0}
 @keyframes down{0%{transform:scaleY(0);opacity:0}45%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(12px);opacity:0}}
 
-.body{padding:9vh clamp(26px,8vw,48px) 0;perspective:900px}
-.blk{max-width:23.5em;margin:0 auto 4.4em;font-size:clamp(16.5px,4.55vw,19px);text-align:center;
-  opacity:0;transform:translateY(34px) translateZ(-90px) rotateX(13deg);transform-origin:50% 100%;filter:blur(7px);
-  transition:opacity 1.25s ease,transform 1.35s cubic-bezier(.2,.65,.2,1),filter 1.25s ease}
-.blk.in{opacity:1;transform:none;filter:blur(0)}
+.body{padding:9vh clamp(26px,8vw,48px) 0}
+.blk{max-width:23.5em;margin:0 auto 4.4em;font-size:clamp(16.5px,4.55vw,19px);text-align:center}
 .blk .ko{line-height:1.95;font-weight:400;letter-spacing:-.012em;color:rgba(244,239,228,.96);text-shadow:0 1px 18px rgba(5,7,12,.85);text-wrap:pretty}
-.blk .en{margin-top:1.05em;font-size:1.06em;line-height:1.52;font-weight:500;color:rgba(232,214,178,.82);text-shadow:0 1px 16px rgba(5,7,12,.85);text-wrap:pretty}
+.blk .en{margin-top:1.05em;font-size:1.06em;line-height:1.52;font-weight:500;color:rgba(236,222,192,.92);text-shadow:0 1px 16px rgba(5,7,12,.85);text-wrap:pretty}
 .blk .ko b{font-weight:500;color:var(--champ)}
 .sep{display:block;width:9px;height:9px;margin:0 auto 4.4em;opacity:.55}
 
@@ -138,15 +147,14 @@ body.open .rv{animation:rv 1.7s cubic-bezier(.2,.6,.2,1) both;animation-delay:ca
 .tile .b strong{font-weight:700}
 .blk.in .tile{transform:rotateX(180deg)}
 
-.fin{text-align:center;padding:2vh 26px calc(var(--sab) + 13vh);opacity:0;transform:translateY(30px);filter:blur(7px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.65,.2,1),filter 1.4s ease}
-.fin.in{opacity:1;transform:none;filter:blur(0)}
+.fin{text-align:center;padding:2vh 26px calc(var(--sab) + 13vh)}
 .mc{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(42px,12.8vw,66px);line-height:1.04;letter-spacing:-.01em;padding:0 .08em .1em;
   background:linear-gradient(100deg,#C9A66B 0%,#EAD7AB 38%,#FFFDF6 50%,#EAD7AB 62%,#C9A66B 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .fin.in .mc{animation:foil 3.8s ease .6s 1 forwards}
 @keyframes foil{to{background-position:0 0}}
 .hny{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(20px,5.8vw,27px);line-height:1.3;color:var(--champ);margin-top:.15em}
 .love{margin-top:2.5em;font-size:clamp(16.5px,4.55vw,19px);line-height:1.6}
-.love em{display:block;font-family:var(--en);font-style:italic;font-weight:500;font-size:1.06em;color:rgba(232,214,178,.82)}
+.love em{display:block;font-family:var(--en);font-style:italic;font-weight:500;font-size:1.06em;color:rgba(236,222,192,.92)}
 .sig{margin-top:1.5em;line-height:1.5}
 .sig strong{display:block;font-weight:600;font-size:clamp(17.5px,4.8vw,20px);color:#FBF6EA}
 .sig span{display:block;font-family:var(--en);font-weight:500;font-size:clamp(16px,4.4vw,18px);color:var(--mute)}
@@ -169,50 +177,50 @@ body.open .rv{animation:rv 1.7s cubic-bezier(.2,.6,.2,1) both;animation-delay:ca
   .blk.feat{display:block;max-width:23.5em;text-align:center}
   .blk.feat .en{margin-top:1.05em}
 }
-@media (prefers-reduced-motion:reduce){.float,.sheen,.shadow,.down i{animation:none}.blk,.fin{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.float,.sheen,.shadow,.down i{animation:none}}
 body.notrans *{transition:none!important;animation-duration:.01s!important;animation-delay:0s!important}
 </style>
 </head>
 <body>
-<div id="sky"></div><div id="dawn"></div>
+<div id="sky"></div><div id="photos" aria-hidden="true"><canvas id="ph"></canvas></div><div id="dawn"></div><div id="grain" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="vig"></div>
 
 <main id="letter">
-  <header class="hero">
+  <header class="hero" data-p="0">
     <h1 class="t-ko rv" style="--d:0">우리에게 오신 주님,<br>우리와 함께하실 주님</h1>
     <p class="t-en rv" lang="en" style="--d:.9">The Lord who came to us,<br>the Lord who will be with us</p>
     <div class="rule rv" style="--d:1.7"></div>
     <p class="sub rv" lang="en" style="--d:1.9">2026 Christmas &amp; 2027 New Year Message</p>
-    <div class="down rv" style="--d:3.2"><span>아래로 내려 보세요<em lang="en">Scroll</em></span><i></i></div>
+    <div class="down rv" style="--d:3.2"><div><span>아래로 내려 보세요<em lang="en">Scroll</em></span><i></i></div></div>
   </header>
 
   <div class="body">
-    <section class="blk">
+    <section class="blk" data-p="0">
       <p class="ko">2026년은 우리 LIFT 청년공동체에게 참 특별한 한 해입니다. 새롭게 예배가 만들어지고, LIFT라는 새로운 이름으로 시작한 해이기 때문입니다.</p>
       <p class="en" lang="en">2026 has been a truly special year for LIFT. A new worship service was born, and we began again under a new name, LIFT.</p>
     </section>
     <svg class="sep" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.3 3.4 6.6 4.7 10 5 6.6 5.3 5.3 6.6 5 10 4.7 6.6 3.4 5.3 0 5 3.4 4.7 4.7 3.4 5 0Z" fill="#C9A66B"/></svg>
-    <section class="blk">
+    <section class="blk" data-p="1">
       <p class="ko">일 년을 돌아보면 모든 것이 하나님의 은혜였고, 그 안에 많은 분들의 섬김과 헌신이 있었다는 것을 깨닫습니다. 재정적으로 쉽지 않은 때에 후원해 주신 분들이 계셔서 청년들과 함께 교제할 수 있었고, 예배 때마다 보이지 않는 곳에서 기도해 주시고 함께해 주신 분들이 계셔서 여기까지 올 수 있었습니다. <b>진심으로 감사드립니다.</b></p>
       <p class="en" lang="en">Looking back over the year, I see that all of it was God’s grace, and that within that grace were the service and devotion of so many people. When finances were tight, there were those who gave so that our young adults could share life together. And at every service, there were those who prayed and stood with us where no one could see. That is how we came this far. Thank you, truly.</p>
     </section>
     <svg class="sep" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.3 3.4 6.6 4.7 10 5 6.6 5.3 5.3 6.6 5 10 4.7 6.6 3.4 5.3 0 5 3.4 4.7 4.7 3.4 5 0Z" fill="#C9A66B"/></svg>
-    <section class="blk">
+    <section class="blk" data-p="2">
       <p class="ko">처음 예배를 만들면서 느꼈던 막막함은, 2026년의 끝에서 2027년을 준비하는 지금 새 소망이 되었습니다. 연약하고 부족한 우리를 먼저 찾아오신 예수님께서 일 년 내내 우리와 함께하셨기 때문입니다. <b>그래서 올해 성탄이 더 감사합니다.</b></p>
       <p class="en" lang="en">When we first began building this service, I did not know where to start. Now, at the end of 2026, as we prepare for 2027, that feeling has become new hope. It is because Jesus, who came to us first in all our weakness, has been with us the whole year. That is why I am all the more grateful this Christmas.</p>
     </section>
     <svg class="sep" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.3 3.4 6.6 4.7 10 5 6.6 5.3 5.3 6.6 5 10 4.7 6.6 3.4 5.3 0 5 3.4 4.7 4.7 3.4 5 0Z" fill="#C9A66B"/></svg>
-    <section class="blk">
+    <section class="blk" data-p="3">
       <p class="ko">새해에 어떤 일이 있을지는 저도 알지 못합니다. 그래도 그 길을 예수님과 함께 걷는다는 것은 알고 있습니다. <b>그래서 든든합니다.</b></p>
       <p class="en" lang="en">I do not know what the new year holds, either. But I do know that we will walk that road with Jesus. And that steadies my heart.</p>
     </section>
     <svg class="sep" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.3 3.4 6.6 4.7 10 5 6.6 5.3 5.3 6.6 5 10 4.7 6.6 3.4 5.3 0 5 3.4 4.7 4.7 3.4 5 0Z" fill="#C9A66B"/></svg>
-    <section class="blk">
+    <section class="blk" data-p="4">
       <p class="ko">새해에는 우리도 받은 사랑을 나누고, 서로의 귀함을 알아봐 주고, 먼저 이해해 주는 공동체가 되면 좋겠습니다.</p>
       <p class="en" lang="en">In the new year, I hope we become a community that shares the love we have received, sees the worth in one another, and is the first to understand.</p>
     </section>
-    <section class="blk feat">
+    <section class="blk feat" data-p="4">
       <div class="tiles" aria-hidden="true">
         <div class="tile" style="--i:0"><span class="a"><strong>고난</strong><em lang="en">hardship</em></span><span class="b"><strong>기도</strong><em lang="en">prayer</em></span></div>
         <div class="tile" style="--i:1"><span class="a"><strong>상처</strong><em lang="en">wounds</em></span><span class="b"><strong>긍휼</strong><em lang="en">compassion</em></span></div>
@@ -222,13 +230,13 @@ body.notrans *{transition:none!important;animation-duration:.01s!important;anima
       <p class="en" lang="en">May it be a year when hardship becomes prayer, wounds become compassion, and waiting becomes faith.</p>
     </section>
     <svg class="sep" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.3 3.4 6.6 4.7 10 5 6.6 5.3 5.3 6.6 5 10 4.7 6.6 3.4 5.3 0 5 3.4 4.7 4.7 3.4 5 0Z" fill="#C9A66B"/></svg>
-    <section class="blk">
+    <section class="blk" data-p="4">
       <p class="ko">여러분의 삶과 가정 위에 임마누엘의 은혜와 평강이 가득하기를 기도합니다.</p>
       <p class="en" lang="en">I pray that the grace and peace of Immanuel will fill your lives and your homes.</p>
     </section>
   </div>
 
-  <footer class="fin" id="fin">
+  <footer class="fin" id="fin" data-p="4">
     <p class="mc" lang="en">Merry Christmas</p>
     <p class="hny" lang="en">&amp; Happy New Year</p>
     <p class="love">사랑하고 축복합니다.<em lang="en">With love and blessings,</em></p>
@@ -294,7 +302,17 @@ var $ = function (id) { return document.getElementById(id); };
 var qs = new URLSearchParams(location.search);
 var letter = $('letter'), bgm = $('bgm'), rig = $('rig'), flt = $('float');
 var W = 0, H = 0, U = 1, DPR = 1, T = 0, started = false, scrollY = 0, prog = 0;
-var flash = 0, starK = 0, starOn = false, camX = 0, ptrX = 0, rayCap = 1e4;
+var flash = 0, starK = 0, starOn = false, camX = 0, ptrX = 0, rayCap = 1e4, dirty = true, hinted = false;
+/* 배경에 깔리는 공동체 사진 (이미 흐리게 만들고 카드 색으로 물들인 파일). x·y 는 화면이 좁을 때 가운데 둘 자리.
+   편지 문단의 data-p 가 여기 순서 번호: 예배 → 교제 → 기도 → 모임 → 우리 모두. 비우면 사진 없이 보임. */
+var PHOTOS = [
+  { src: 'photos/1-worship.jpg', x: .63, y: .40 },
+  { src: 'photos/2-table.jpg', x: .40, y: .42 },
+  { src: 'photos/3-prayer.jpg', x: .50, y: .45 },
+  { src: 'photos/4-home.jpg', x: .56, y: .40 },
+  { src: 'photos/5-together.jpg', x: .49, y: .46 }
+];
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ───────── 조회수 ───────── */
 var uid = '';
@@ -333,6 +351,7 @@ function size() {
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   var t = document.querySelector('.t-ko'); if (t) rayCap = t.getBoundingClientRect().top + scrollY - 16 - H * .2;
+  sizePhotos();
 }
 function initParticles() {
   var n = Math.round(Math.max(230, Math.min(520, W * H / 950))), i;
@@ -408,8 +427,74 @@ function frame(dt) {
   if (starK > .01 && syStar > -80 * U) drawStar(W / 2, syStar, starK);
   else if (flash > .02) { ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,240,205,' + (flash * .5) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(W / 2, H * .4, (1 - flash) * Math.max(W, H) * .75 + 10, 0, 6.2832); ctx.stroke(); ctx.globalCompositeOperation = 'source-over'; }
 }
-var last = 0;
-function loop(now) { var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; frame(dt); requestAnimationFrame(loop); }
+/* 읽는 자리에 온 문단만 또렷하게: 아래에서 올라올 때와 위로 지나갈 때는 초점 밖 */
+var blks = [].slice.call(document.querySelectorAll('.blk,.fin')), shots = [];
+function focusPlane() {
+  var i, el, top, bot, d, f, dir;
+  for (i = 0; i < blks.length; i++) {
+    el = blks[i]; top = el.offsetTop - scrollY; bot = top + el.offsetHeight;
+    if (bot < -H * .6 || top > H * 1.6) continue;
+    d = Math.max(0, top - H * .84, H * .08 - bot); f = started ? Math.min(1, d / (H * .26)) : 1; dir = top > H * .5 ? 1 : -1;
+    if (el._f !== undefined && Math.abs(f - el._f) < .012 && f !== 0 && f !== 1) continue;
+    if (f === el._f) continue;
+    el._f = f;
+    if (f < .012) { el.style.opacity = ''; el.style.filter = ''; el.style.transform = ''; }
+    else { el.style.opacity = (1 - .8 * f).toFixed(3); el.style.filter = still ? '' : 'blur(' + (f * 6).toFixed(1) + 'px)'; el.style.transform = still ? '' : 'translateY(' + (f * 20 * dir).toFixed(1) + 'px) scale(' + (1 - .04 * f).toFixed(4) + ')'; }
+    if (f < .25 && !el._seen) { el._seen = 1; el.classList.add('in'); if (el.id === 'fin') hit('done'); }
+  }
+}
+/* 사진은 읽고 있는 문단을 따라 한 장씩 천천히 바뀜 */
+var pc = $('ph'), pctx = pc.getContext('2d'), pbox = $('photos'), anchors = [], photoOn = false, photoK = 0, pvis = -1;
+function initPhotos() {
+  shots = PHOTOS.map(function (p) { var im = new Image(); im.decoding = 'async'; im.src = p.src; return { im: im, x: p.x, y: p.y }; });
+}
+function sizePhotos() {
+  var s = Math.min(.5, 420 / W);
+  pc.width = Math.max(2, Math.round(W * s)); pc.height = Math.max(2, Math.round(H * s));
+  anchors = [].map.call(document.querySelectorAll('[data-p]'), function (el) { return { y: el.offsetTop + el.offsetHeight / 2, p: +el.getAttribute('data-p') }; });
+}
+function photoPos() {                 // 문단 한가운데에서는 머물고, 문단 사이에서 넘어감
+  var y = scrollY + H * .5, i, a, b, t;
+  if (!anchors.length) return 0;
+  if (y <= anchors[0].y) return anchors[0].p;
+  for (i = 1; i < anchors.length; i++) {
+    a = anchors[i - 1]; b = anchors[i];
+    if (y <= b.y) { t = Math.min(1, Math.max(0, ((y - a.y) / (b.y - a.y) - .2) / .6)); return a.p + (b.p - a.p) * t * t * (3 - 2 * t); }
+  }
+  return anchors[anchors.length - 1].p;
+}
+function cover(s, k, u, a) {          // 화면을 덮어 채우며 그림: k 확대, u 는 이 사진이 지나온 정도(-1…1)
+  var im = s.im; if (!im.complete || !im.naturalWidth) return;
+  var cw = pc.width, ch = pc.height, sc = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * k, dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+  var x = (cw - dw) * s.x + camX * cw * .06, y = (ch - dh) * s.y - u * ch * .028;
+  pctx.globalAlpha = a; pctx.drawImage(im, Math.min(0, Math.max(cw - dw, x)), Math.min(0, Math.max(ch - dh, y)), dw, dh);
+}
+function drawPhotos(dt) {
+  var n = shots.length, pos, i, f, vis, br;
+  if (!n) return;
+  if (photoOn) photoK += (1 - photoK) * (1 - Math.exp(-dt * .62));
+  vis = photoK * (.56 + .44 * Math.min(1, scrollY / (H * .5)));
+  if (Math.abs(vis - pvis) > .004) { pvis = vis; pbox.style.opacity = vis.toFixed(3); }
+  if (vis < .01) return;
+  pos = Math.min(n - 1, Math.max(0, photoPos())); i = Math.floor(pos); f = pos - i; br = still ? 0 : .014 * Math.sin(T * .13);
+  pctx.clearRect(0, 0, pc.width, pc.height);
+  cover(shots[i], 1.1 + .05 * f + br, f, 1);
+  if (f > .004 && i + 1 < n) cover(shots[i + 1], 1.05 + .05 * f + br, f - 1, f);
+  pctx.globalAlpha = 1;
+}
+/* 종이결 같은 고운 입자: 어두운 색이 띠로 갈라져 보이지 않게 */
+function grain() {
+  var c = document.createElement('canvas'), x = c.getContext('2d'), d, i, v;
+  c.width = c.height = 256; d = x.createImageData(256, 256);
+  for (i = 0; i < d.data.length; i += 4) { v = Math.random(); d.data[i] = d.data[i + 1] = d.data[i + 2] = v < .5 ? 0 : 255; d.data[i + 3] = Math.abs(v - .5) * 2 * 15; }
+  x.putImageData(d, 0, 0); $('grain').style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+}
+var last = 0, lastY = -1;
+function loop(now) {
+  var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; frame(dt); drawPhotos(dt);
+  if (dirty || scrollY !== lastY) { dirty = false; lastY = scrollY; focusPlane(); }
+  requestAnimationFrame(loop);
+}
 
 /* ───────── 카드 열기 ───────── */
 function play() { var pr = bgm.play(); if (pr && pr.catch) pr.catch(function () {}); }
@@ -421,8 +506,9 @@ function openCard() {
   rig.style.setProperty('--rx', '0deg'); rig.style.setProperty('--ry', '0deg');
   document.body.classList.add('opening');
   setTimeout(function () { flash = 1; }, 950);
-  setTimeout(function () { document.body.classList.add('diving', 'open'); starOn = true; flash = 1; letter.scrollTop = 0; size(); }, 1500);
+  setTimeout(function () { document.body.classList.add('diving', 'open'); starOn = true; flash = 1; letter.scrollTop = 0; size(); dirty = true; }, 1500);
   setTimeout(function () { $('scene').classList.add('gone'); }, 1600);
+  setTimeout(function () { photoOn = true; }, 2700);
 }
 rig.addEventListener('click', openCard); $('open').addEventListener('click', openCard);
 document.addEventListener('keydown', function (e) { if (!started && (e.key === 'Enter' || e.key === ' ')) openCard(); });
@@ -437,15 +523,12 @@ window.addEventListener('pointermove', tilt, { passive: true }); window.addEvent
 /* ───────── 편지 ───────── */
 letter.addEventListener('scroll', function () {
   scrollY = letter.scrollTop; var max = letter.scrollHeight - H; prog = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  if ((scrollY > H * .12) !== hinted) { hinted = !hinted; document.body.classList.toggle('scrolled', hinted); }
 }, { passive: true });
-var io = new IntersectionObserver(function (es) {
-  es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.id === 'fin') hit('done'); } });
-}, { root: letter, threshold: .22 });
-document.querySelectorAll('.blk,.fin').forEach(function (el) { io.observe(el); });
 $('top').addEventListener('click', function () { letter.scrollTo({ top: 0, behavior: 'smooth' }); });
 $('snd').addEventListener('click', function () { bgm.muted = !bgm.muted; this.classList.toggle('muted', bgm.muted); if (!bgm.muted && bgm.paused) play(); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) bgm.pause(); else if (started && !bgm.muted) play(); });
-var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(size, 120); });
+var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { size(); dirty = true; }, 120); });
 
 /* ───────── 카카오톡으로 보내기 ───────── */
 function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 4200); }
@@ -466,7 +549,7 @@ if (qs.has('share') && KAKAO_KEY) {
 }
 
 /* ───────── 시작 ───────── */
-size(); initParticles(); hit('view');
+initPhotos(); size(); initParticles(); grain(); hit('view');
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
 requestAnimationFrame(function (t) { last = t; loop(t); });
 
@@ -474,7 +557,7 @@ requestAnimationFrame(function (t) { last = t; loop(t); });
 window.__card = {
   open: openCard,
   to: function (y) { letter.scrollTop = y; },
-  all: function () { document.querySelectorAll('.blk,.fin').forEach(function (el) { el.classList.add('in'); }); },
+  photos: function (k) { photoOn = true; if (k !== undefined) photoK = k; },
   info: function () { return { started: started, scrollY: scrollY, max: letter.scrollHeight - H, prog: prog, n: P.length, W: W, H: H, starK: starK }; }
 };
 })();
