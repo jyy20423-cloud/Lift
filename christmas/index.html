@@ -34,8 +34,11 @@
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
+/* 앱 안 브라우저(카카오톡 '가가' 등)가 글자만 키우지 못하게 함. 그래도 커지면 아래 --tz 로 되돌림 */
+html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+#tz{position:absolute;left:-999px;top:0;font:100px/1 sans-serif;white-space:nowrap;visibility:hidden;pointer-events:none}
 html,body{margin:0;height:100%;background:var(--night);color:var(--ivory);overflow:hidden;overscroll-behavior:none}
-body{font-family:var(--ko);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+body{font-size:calc(16px * var(--tz,1));font-family:var(--ko);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;word-break:keep-all;overflow-wrap:break-word}
 [lang=en]{font-family:var(--en);word-break:normal}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -62,7 +65,7 @@ p,h1,h2{margin:0}
   padding:calc(var(--sat) + 2vh) 0 calc(var(--sab) + 2vh);perspective:1100px;perspective-origin:50% 40%;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:opacity .5s ease 1.3s,visibility 0s linear 1.9s}
 #scene.gone{opacity:0;visibility:hidden;pointer-events:none}
-.rig{--cw:min(70vw,41vh,330px);width:var(--cw);height:calc(var(--cw)*1.42);font-size:calc(var(--cw)/20);position:relative;flex:none;
+.rig{--cw:min(70vw,41vh,330px);width:var(--cw);height:calc(var(--cw)*1.42);font-size:calc((var(--cw)/20) * var(--tz,1));position:relative;flex:none;
   transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);cursor:pointer}
 .float{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;animation:float 9s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(-1.6%) rotateX(8deg) rotateY(-17deg) rotateZ(-1deg)}50%{transform:translateY(1.6%) rotateX(3deg) rotateY(14deg) rotateZ(.7deg)}}
@@ -90,10 +93,10 @@ p,h1,h2{margin:0}
 .cv-logo{position:absolute;left:50%;bottom:7.6%;width:21%;transform:translateX(-50%);opacity:.92}
 .shadow{position:absolute;left:6%;right:6%;bottom:-11%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,0));filter:blur(5px);animation:shadow 9s ease-in-out infinite}
 @keyframes shadow{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1.03);opacity:1}}
-#open{flex:none;margin-top:max(5.4vh,34px);padding:.82em 1.7em .78em;border-radius:40px;border:1px solid rgba(214,180,120,.85);font-size:15px;letter-spacing:.01em;color:var(--champ);
+#open{flex:none;margin-top:max(5.4vh,34px);padding:.82em 1.7em .78em;border-radius:40px;border:1px solid rgba(214,180,120,.85);font-size:calc(15px * var(--tz,1));letter-spacing:.01em;color:var(--champ);
   background:linear-gradient(180deg,rgba(201,166,107,.20),rgba(201,166,107,.06));transition:opacity .4s ease}
 #open em{font-family:var(--en);font-style:italic;font-weight:500;font-size:1.16em;margin-left:.5em;padding-left:.6em;border-left:1px solid rgba(214,180,120,.5)}
-.note{flex:none;margin-top:1.9vh;font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;transition:opacity .4s ease}
+.note{flex:none;margin-top:1.9vh;font-size:calc(12.5px * var(--tz,1));color:var(--mute);display:flex;align-items:center;gap:6px;transition:opacity .4s ease}
 .note em{font-family:var(--en);font-style:italic;font-size:1.16em}
 .note svg{width:13px;height:13px;opacity:.85}
 body.opening #open,body.opening .note{opacity:0;pointer-events:none}
@@ -114,16 +117,16 @@ body.open #snd{display:grid}
 #letter{position:fixed;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity 1.3s ease .15s}
 body.open #letter{opacity:1;visibility:visible}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:42vh 26px 0;padding-top:42svh;position:relative;isolation:isolate}
-.hero:before{top:36vh;top:36svh;bottom:auto;height:clamp(250px,37vh,330px);font-size:17px;opacity:0;transition:opacity 2.4s ease 1.2s}
+.hero:before{top:36vh;top:36svh;bottom:auto;height:clamp(250px,37vh,330px);font-size:calc(17px * var(--tz,1));opacity:0;transition:opacity 2.4s ease 1.2s}
 body.open .hero:before{opacity:1}
 .rv{opacity:0}
 body.open .rv{animation:rv 1.7s cubic-bezier(.2,.6,.2,1) both;animation-delay:calc(var(--d,0) * 1s + 1.15s)}
 @keyframes rv{0%{opacity:0;filter:blur(10px);transform:translateY(16px)}100%{opacity:1;filter:blur(0);transform:none}}
-.t-ko{text-wrap:balance;font-size:clamp(26px,7.6vw,36px);line-height:1.46;font-weight:600;letter-spacing:-.025em;color:#FBF6EA;text-shadow:0 2px 22px rgba(5,7,12,.9)}
-.t-en{text-wrap:balance;margin-top:.95em;font-style:italic;font-weight:500;font-size:clamp(19px,5.5vw,25px);line-height:1.28;color:var(--champ);text-shadow:0 1px 16px rgba(5,7,12,.9)}
+.t-ko{text-wrap:balance;font-size:calc(clamp(26px,7.6vw,36px) * var(--tz,1));line-height:1.46;font-weight:600;letter-spacing:-.025em;color:#FBF6EA;text-shadow:0 2px 22px rgba(5,7,12,.9)}
+.t-en{text-wrap:balance;margin-top:.95em;font-style:italic;font-weight:500;font-size:calc(clamp(19px,5.5vw,25px) * var(--tz,1));line-height:1.28;color:var(--champ);text-shadow:0 1px 16px rgba(5,7,12,.9)}
 .hero .rule{width:44px;height:1px;margin:1.9em auto 1.2em;background:linear-gradient(90deg,rgba(201,166,107,0),#C9A66B,rgba(201,166,107,0))}
-.sub{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(15px,4.2vw,17.5px);color:#DDBE84;text-shadow:0 1px 12px rgba(5,7,12,.9)}
-.down{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 3.4vh);font-size:12px;color:rgba(244,239,228,.82);text-shadow:0 1px 10px rgba(5,7,12,.95)}
+.sub{font-family:var(--en);font-style:italic;font-weight:500;font-size:calc(clamp(15px,4.2vw,17.5px) * var(--tz,1));color:#DDBE84;text-shadow:0 1px 12px rgba(5,7,12,.9)}
+.down{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 3.4vh);font-size:calc(12px * var(--tz,1));color:rgba(244,239,228,.82);text-shadow:0 1px 10px rgba(5,7,12,.95)}
 .down>div{display:flex;flex-direction:column;align-items:center;gap:9px;transition:opacity .6s ease}
 body.scrolled .down>div{opacity:0}
 .down em{font-family:var(--en);font-style:italic;font-size:1.2em;margin-left:.45em}
@@ -131,7 +134,7 @@ body.scrolled .down>div{opacity:0}
 @keyframes down{0%{transform:scaleY(0);opacity:0}45%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(12px);opacity:0}}
 
 .body{padding:9vh clamp(26px,8vw,48px) 0}
-.blk{max-width:23.5em;margin:0 auto 5.4em;font-size:clamp(16.5px,4.55vw,19px);text-align:center;position:relative;isolation:isolate}
+.blk{max-width:23.5em;margin:0 auto 5.4em;font-size:calc(clamp(16.5px,4.55vw,19px) * var(--tz,1));text-align:center;position:relative;isolation:isolate}
 .blk:before,.fin:before,.hero:before{content:"";position:absolute;z-index:-1;left:50%;width:130vw;transform:translateX(-50%);pointer-events:none;top:-3em;bottom:-3em;
   background:linear-gradient(180deg,rgba(8,12,21,0) 0,rgba(8,12,21,.05) .6em,rgba(8,12,21,.2) 1.5em,rgba(8,12,21,.4) 2.4em,rgba(8,12,21,.52) 3.3em,rgba(8,12,21,.52) calc(100% - 3.3em),rgba(8,12,21,.4) calc(100% - 2.4em),rgba(8,12,21,.2) calc(100% - 1.5em),rgba(8,12,21,.05) calc(100% - .6em),rgba(8,12,21,0) 100%)}
 .blk .ko{line-height:1.95;font-weight:400;letter-spacing:-.012em;color:rgba(244,239,228,.96);text-shadow:0 1px 18px rgba(5,7,12,.85);text-wrap:pretty}
@@ -153,27 +156,27 @@ body.scrolled .down>div{opacity:0}
 .fz>p,.fz>.tiles,.fz>img,.fz>button{filter:blur(var(--fb,0px))}
 
 .fin{text-align:center;padding:2vh 26px calc(var(--sab) + 13vh);position:relative;isolation:isolate}
-.fin:before{top:-2em;bottom:calc(var(--sab) + 13vh + 54px);font-size:17px;opacity:.72}
-.mc{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(42px,12.8vw,66px);line-height:1.04;letter-spacing:-.01em;padding:0 .08em .1em;
+.fin:before{top:-2em;bottom:calc(var(--sab) + 13vh + 54px);font-size:calc(17px * var(--tz,1));opacity:.72}
+.mc{font-family:var(--en);font-style:italic;font-weight:500;font-size:calc(clamp(42px,12.8vw,66px) * var(--tz,1));line-height:1.04;letter-spacing:-.01em;padding:0 .08em .1em;
   background:linear-gradient(100deg,#C9A66B 0%,#EAD7AB 38%,#FFFDF6 50%,#EAD7AB 62%,#C9A66B 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .fin.in .mc{animation:foil 3.8s ease .6s 1 forwards}
 @keyframes foil{to{background-position:0 0}}
-.hny{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(20px,5.8vw,27px);line-height:1.3;color:var(--champ);margin-top:.15em;text-shadow:0 1px 16px rgba(5,7,12,.9)}
-.love{margin-top:2.5em;font-size:clamp(16.5px,4.55vw,19px);line-height:1.6;text-shadow:0 1px 16px rgba(5,7,12,.9)}
+.hny{font-family:var(--en);font-style:italic;font-weight:500;font-size:calc(clamp(20px,5.8vw,27px) * var(--tz,1));line-height:1.3;color:var(--champ);margin-top:.15em;text-shadow:0 1px 16px rgba(5,7,12,.9)}
+.love{margin-top:2.5em;font-size:calc(clamp(16.5px,4.55vw,19px) * var(--tz,1));line-height:1.6;text-shadow:0 1px 16px rgba(5,7,12,.9)}
 .love em{display:block;font-family:var(--en);font-style:italic;font-weight:500;font-size:1.06em;color:rgba(236,222,192,.92)}
 .sig{margin-top:1.5em;line-height:1.5;text-shadow:0 1px 16px rgba(5,7,12,.9)}
-.sig strong{display:block;font-weight:600;font-size:clamp(17.5px,4.8vw,20px);color:#FBF6EA}
-.sig span{display:block;font-family:var(--en);font-weight:500;font-size:clamp(16px,4.4vw,18px);color:rgba(236,222,192,.86)}
+.sig strong{display:block;font-weight:600;font-size:calc(clamp(17.5px,4.8vw,20px) * var(--tz,1));color:#FBF6EA}
+.sig span{display:block;font-family:var(--en);font-weight:500;font-size:calc(clamp(16px,4.4vw,18px) * var(--tz,1));color:rgba(236,222,192,.86)}
 .flogo{width:66px;margin:2.6em auto 0;display:block;opacity:.9}
-#top{margin-top:2.4em;font-size:13px;color:rgba(244,239,228,.95);padding:.72em 1.4em .68em;border-radius:40px;border:1px solid rgba(214,180,120,.75);background:rgba(8,12,21,.62)}
+#top{margin-top:2.4em;font-size:calc(13px * var(--tz,1));color:rgba(244,239,228,.95);padding:.72em 1.4em .68em;border-radius:40px;border:1px solid rgba(214,180,120,.75);background:rgba(8,12,21,.62)}
 #top em{font-family:var(--en);font-style:italic;font-size:1.18em;margin-left:.5em;padding-left:.6em;border-left:1px solid rgba(214,180,120,.5)}
 
 /* 카카오톡으로 보내기 (주소에 ?share 가 있을 때만) */
 #share{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;justify-content:center;padding:12px 16px calc(var(--sab) + 14px);background:linear-gradient(180deg,rgba(8,12,21,0),rgba(8,12,21,.92) 38%)}
 #share.on{display:flex}
-#share button{display:flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;background:#FEE500;color:#191919;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;font-size:15.5px;font-weight:600}
+#share button{display:flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;background:#FEE500;color:#191919;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;font-size:calc(15.5px * var(--tz,1));font-weight:600}
 #share svg{width:20px;height:20px}
-#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 84px);z-index:10;transform:translateX(-50%);max-width:86vw;padding:10px 16px;border-radius:12px;background:rgba(20,26,42,.96);border:1px solid rgba(201,166,107,.4);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:13.5px;line-height:1.5;color:var(--ivory);opacity:0;pointer-events:none;transition:opacity .3s}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 84px);z-index:10;transform:translateX(-50%);max-width:86vw;padding:10px 16px;border-radius:12px;background:rgba(20,26,42,.96);border:1px solid rgba(201,166,107,.4);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:calc(13.5px * var(--tz,1));line-height:1.5;color:var(--ivory);opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.on{opacity:1}
 
 @media (min-width:900px){
@@ -289,6 +292,7 @@ body.notrans *{transition:none!important;animation-duration:.01s!important;anima
 
 <div id="share"><button type="button" id="kshare"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3.5C6.8 3.5 2.5 6.8 2.5 10.9c0 2.6 1.8 4.9 4.4 6.2l-.9 3.4c-.1.3.2.5.5.4l4-2.6c.5.1 1 .1 1.5.1 5.2 0 9.5-3.3 9.5-7.5S17.2 3.5 12 3.5z"/></svg>카카오톡으로 보내기</button></div>
 <div id="toast"></div>
+<i id="tz" aria-hidden="true">H</i>
 
 <audio id="bgm" src="bgm.mp3" preload="auto" loop playsinline></audio>
 
@@ -567,7 +571,22 @@ if (qs.has('share') && KAKAO_KEY) {
 }
 
 /* ───────── 시작 ───────── */
-initPhotos(); size(); initParticles(); grain(); hit('view');
+/* 글자 크기 맞춤: 브라우저가 글자만 키웠으면(카카오톡 '가가', 휴대폰의 큰 글씨 설정) 커진 만큼 줄여 원래 짜임을 지킴 */
+var tzEl = $('tz'), tzK = 1;
+function textZoom() {
+  var k = 1;
+  try { k = Math.max(parseFloat(getComputedStyle(tzEl).fontSize) / 100 || 1, tzEl.getBoundingClientRect().height / 100 || 1, tzEl.offsetHeight / 100 || 1); } catch (e) {}
+  if (!(k > .2 && k < 6)) k = 1;
+  if (Math.abs(k - 1) < .03) k = 1;
+  if (Math.abs(k - tzK) < .01) return;
+  tzK = k;
+  if (k === 1) document.documentElement.style.removeProperty('--tz'); else document.documentElement.style.setProperty('--tz', (1 / k).toFixed(4));
+  size(); dirty = true;
+}
+initPhotos(); size(); textZoom(); initParticles(); grain(); hit('view');
+window.addEventListener('load', textZoom); window.addEventListener('pageshow', textZoom);
+[300, 1000, 2500, 6000].forEach(function (t) { setTimeout(textZoom, t); });
+if (window.ResizeObserver) new ResizeObserver(textZoom).observe(tzEl);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
 requestAnimationFrame(function (t) { last = t; loop(t); });
 
