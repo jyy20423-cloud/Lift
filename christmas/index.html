@@ -21,11 +21,13 @@
 <link rel="icon" href="../icons/bulletin-64.png">
 <link rel="preload" href="fonts/serif-kr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/garamond-i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* LIFT 청년공동체 성탄 카드 — 글꼴은 카드에 쓰인 글자만 담아 함께 올림(fonts/). */
 @font-face{font-family:"LiftSerifKR";src:url(fonts/serif-kr.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"LiftGaramond";src:url(fonts/garamond.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:"LiftGaramond";src:url(fonts/garamond-i.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"LiftHand";src:url(fonts/hand.woff2) format("woff2");font-weight:400;font-display:swap}   /* 서명: 나눔손글씨 붓 */
 :root{
   --night:#080C15; --gold:#C9A66B; --champ:#EBDDBE; --ivory:#F4EFE4; --mute:#9E9A90;
   --foil:linear-gradient(180deg,#FFF6DC 0%,#EAD3A0 48%,#C9A66B 100%);
@@ -172,9 +174,12 @@ body.noauto .h-man{display:inline}
 .love{margin-top:2.5em;font-size:calc(clamp(16.5px,4.55vw,19px) * var(--tz,1));line-height:1.6;text-shadow:0 1px 16px rgba(5,7,12,.9)}
 .love em{display:block;font-family:var(--en);font-style:italic;font-weight:500;font-size:1.06em;color:rgba(236,222,192,.92)}
 .sig{margin-top:1.5em;line-height:1.5;text-shadow:0 1px 16px rgba(5,7,12,.9)}
-.sig strong{display:block;font-weight:600;font-size:calc(clamp(17.5px,4.8vw,20px) * var(--tz,1));color:#FBF6EA}
-.sig small{font-size:.9em;font-weight:500;white-space:nowrap}
-.sig b{font-weight:inherit;white-space:nowrap}
+.sig small{display:block;font-size:calc(clamp(15.5px,4.3vw,17.5px) * var(--tz,1));font-weight:500;color:rgba(244,239,228,.95)}
+.sig b{display:block;width:max-content;max-width:100%;margin:.1em auto .16em;padding:0 .12em;font-family:"LiftHand",var(--ko);font-weight:400;font-size:calc(clamp(40px,11.6vw,54px) * var(--tz,1));line-height:1.1;color:#F8EED6;white-space:nowrap;transform:rotate(-3deg);transform-origin:50% 62%}
+/* 이름이 화면에 들어오면 붓으로 쓰듯 왼쪽부터 나타남 (스크립트가 안 돌면 그냥 보임) */
+.js .sig b{clip-path:inset(-30% 104% -30% -8%)}
+.js .sig b.on{clip-path:inset(-30% -8% -30% -8%);transition:clip-path 1.9s cubic-bezier(.45,.05,.3,1) .3s}
+@media (prefers-reduced-motion:reduce){.js .sig b,.js .sig b.on{clip-path:none;transition:none}}
 .sig span{display:block;font-family:var(--en);font-weight:500;font-size:calc(clamp(16px,4.4vw,18px) * var(--tz,1));color:rgba(236,222,192,.86)}
 .flogo{width:66px;margin:2.6em auto 0;display:block;opacity:.9}
 #top{margin-top:2.4em;font-size:calc(13px * var(--tz,1));color:rgba(244,239,228,.95);padding:.72em 1.4em .68em;border-radius:40px;border:1px solid rgba(214,180,120,.75);background:rgba(8,12,21,.62)}
@@ -258,7 +263,7 @@ body.notrans *{transition:none!important;animation-duration:.01s!important;anima
     <p class="mc" lang="en">Merry Christmas</p>
     <p class="hny" lang="en">&amp; Happy New Year</p>
     <p class="love">사랑하고 축복합니다.<em lang="en">With love and blessings,</em></p>
-    <p class="sig"><strong><small>LIFT 청년공동체 담당</small> <b>양주열 목사</b></strong><span lang="en">Pastor Joseph J. Yang, LIFT Community</span></p>
+    <p class="sig"><small>LIFT 청년공동체 담당</small><b id="sign">양주열 목사</b><span lang="en">Pastor Joseph J. Yang, LIFT Community</span></p>
     <img class="flogo" src="../lift-logo-white.png" alt="LIFT">
     <button id="top" type="button">처음으로<em lang="en">Back to top</em></button>
   </footer>
@@ -313,6 +318,7 @@ body.notrans *{transition:none!important;animation-duration:.01s!important;anima
 <script>
 (function () {
 'use strict';
+document.documentElement.classList.add('js');
 
 /* 조회수 기록 주소 (Apps Script 웹앱 /exec). 비어 있으면 기록하지 않음. */
 var COUNT_URL = 'https://script.google.com/macros/s/AKfycbwms6fIp5H9i3tQMpHK3k4J4p8AjgQyq-p84tQG-V2GWOiK5KEBa3de82bOpt3Hl9q0EQ/exec';
@@ -323,7 +329,7 @@ var CARD_URL = 'https://jyy20423-cloud.github.io/Lift/christmas/';
 var CARD_IMG = CARD_URL + 'og.jpg';
 
 var $ = function (id) { return document.getElementById(id); };
-var VER = 9;   // 고칠 때마다 올리고 ver.txt 도 같은 숫자로
+var VER = 10;   // 고칠 때마다 올리고 ver.txt 도 같은 숫자로
 var qs = new URLSearchParams(location.search);
 var letter = $('letter'), bgm = $('bgm'), rig = $('rig'), flt = $('float');
 var W = 0, H = 0, U = 1, DPR = 1, T = 0, started = false, scrollY = 0, prog = 0;
@@ -464,8 +470,10 @@ function frame(dt) {
 }
 /* 읽는 자리에 온 문단만 또렷하게: 아래에서 올라올 때와 위로 지나갈 때는 초점 밖 */
 var blks = [].slice.call(document.querySelectorAll('.blk,.fin')), shots = [];
+var signEl = $('sign'), signed = false;
 function focusPlane() {
   var i, el, top, bot, d, f, dir;
+  if (!signed && started) { i = signEl.getBoundingClientRect(); if (i.top < H * .84 && i.bottom > 0) { signed = true; signEl.classList.add('on'); } }
   for (i = 0; i < blks.length; i++) {
     el = blks[i]; top = el.offsetTop - scrollY; bot = top + el.offsetHeight;
     if (bot < -H * .6 || top > H * 1.6) continue;
