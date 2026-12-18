@@ -501,10 +501,11 @@ function drawPhotos(dt) {
 }
 /* 종이결 같은 고운 입자: 어두운 색이 띠로 갈라져 보이지 않게 */
 function grain() {
-  var c = document.createElement('canvas'), x = c.getContext('2d'), d, i, v;
-  c.width = c.height = 256; d = x.createImageData(256, 256);
+  var c = document.createElement('canvas'), x = c.getContext('2d'), d, i, v, S = 256, g = $('grain'), r = window.devicePixelRatio || 1;
+  c.width = c.height = S; d = x.createImageData(S, S);
+  g.style.backgroundSize = (S / r) + 'px ' + (S / r) + 'px';   // 입자 한 점 = 화면의 실제 한 점 (늘이거나 줄이면 무늬가 생김)
   for (i = 0; i < d.data.length; i += 4) { v = Math.random(); d.data[i] = d.data[i + 1] = d.data[i + 2] = v < .5 ? 0 : 255; d.data[i + 3] = Math.abs(v - .5) * 2 * 15; }
-  x.putImageData(d, 0, 0); $('grain').style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
+  x.putImageData(d, 0, 0); g.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')';
 }
 var last = 0, lastY = -1;
 function loop(now) {
