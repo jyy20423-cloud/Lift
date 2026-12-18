@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>양주열 목사의 성탄 인사</title>
+<meta name="description" content="한 해의 감사를 전합니다. Merry Christmas &amp; Happy New Year">
+<meta property="og:type" content="website">
+<meta property="og:title" content="양주열 목사의 성탄 인사">
+<meta property="og:description" content="한 해의 감사를 전합니다">
+<meta property="og:image" content="https://jyy20423-cloud.github.io/Lift/greeting/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#FDFBF7">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/display-i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"GDisplay";src:url(fonts/display.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"GDisplay";src:url(fonts/display-i.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"GSans";src:url(fonts/sans.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"GSerif";src:url(fonts/serif.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"GHand";src:url(fonts/hand.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  --cream:#FDFBF7; --paper:#FFFFFF; --red:#D93829; --green:#14452F; --gold:#D4AF37; --gold-ink:#8A6A12; --ink:#1D2A23; --soft:#55635B;
+  --disp:"GDisplay","Playfair Display",Georgia,serif;
+  --sans:"GSans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --serif:"GSerif","Noto Serif KR","AppleMyungjo","Nanum Myeongjo",serif;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+}
+/* 앱 안 브라우저(카카오톡 '가가' 등)가 글자만 키우지 못하게 함 */
+:root,:root *,:root *::before,:root *::after{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+#tz{position:absolute;left:-999px;top:0;font:100px/1 sans-serif;white-space:nowrap;visibility:hidden;pointer-events:none}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--cream);color:var(--ink);overflow:hidden;overscroll-behavior:none}
+body{font-size:calc(16px * var(--tz,1));font-family:var(--serif);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+::selection{background:var(--green);color:var(--cream)}
+p,h1,h2{margin:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* ───────── 표지 ───────── */
+#cover{position:fixed;inset:0;z-index:4;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:calc(var(--sat) + 18px) 22px calc(var(--sab) + 22px);perspective:1400px;transition:opacity .7s ease .55s,visibility 0s 1.3s}
+body.open #cover{opacity:0;visibility:hidden;pointer-events:none}
+.mast{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-weight:700;font-size:calc(11px * var(--tz,1));letter-spacing:.14em;color:var(--green);border-bottom:1px solid var(--green);padding-bottom:9px}
+.mast b{color:var(--red);font-weight:800}
+.rig{align-self:center;--cw:min(74vw,46vh,330px);width:var(--cw);aspect-ratio:5/7;transform-style:preserve-3d;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-9deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.card{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 7s ease-in-out infinite;font-size:calc(var(--cw) / 20 * var(--tz,1))}
+@keyframes bob{0%,100%{transform:translateY(-1.2%) rotateZ(-.6deg)}50%{transform:translateY(1.2%) rotateZ(.6deg)}}
+.face{position:absolute;inset:0;border-radius:.5em;background:var(--paper);overflow:hidden;box-shadow:0 0 0 1px rgba(20,69,47,.08),0 1.1em 1.6em -.5em rgba(20,69,47,.28),0 3em 4em -1.6em rgba(20,69,47,.35)}
+.edge{position:absolute;inset:0;border-radius:.5em;background:#E9E2D2;transform:translateZ(-.34em)}
+.edge+.edge{transform:translateZ(-.17em);background:#F2ECDF}
+.face{transform:translateZ(0)}
+.blockred{position:absolute;left:0;right:0;top:0;height:56%;background:var(--red)}
+.rule{position:absolute;inset:.85em;border:1px solid var(--gold);border-radius:.2em;pointer-events:none}
+.star{position:absolute;left:50%;top:9.5%;width:2.2em;height:2.2em;transform:translateX(-50%)}
+.merry{position:absolute;left:0;right:0;top:25%;text-align:center;font-family:var(--disp);font-style:italic;font-weight:500;font-size:5.4em;line-height:1;color:var(--cream);letter-spacing:-.01em}
+.xmas{position:absolute;left:0;right:0;top:50.5%;text-align:center;font-family:var(--sans);font-weight:900;font-size:2.72em;line-height:1;letter-spacing:.045em;color:var(--green)}
+.hny{position:absolute;left:0;right:0;top:66%;text-align:center;font-family:var(--disp);font-style:italic;font-size:1.32em;color:var(--gold-ink)}
+.from{position:absolute;left:0;right:0;bottom:11%;text-align:center;font-family:var(--serif);font-weight:500;font-size:.98em;color:var(--ink)}
+.from small{display:block;margin-top:.5em;font-family:var(--sans);font-weight:700;font-size:.62em;letter-spacing:.16em;color:var(--green)}
+.sheen{position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.34) 50%,rgba(255,255,255,0) 62%);background-size:260% 100%;animation:sheen 6s ease-in-out infinite;pointer-events:none;mix-blend-mode:soft-light}
+@keyframes sheen{0%,55%{background-position:130% 0}100%{background-position:-60% 0}}
+.floor{position:absolute;left:8%;right:8%;bottom:-9%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,69,47,.28),rgba(20,69,47,0));transform:translateZ(-2em);filter:blur(4px)}
+body.opening .rig{transition:transform 1.1s cubic-bezier(.5,0,.2,1);transform:rotateX(0deg) rotateY(-180deg) scale(1.7)}
+.cta{display:flex;flex-direction:column;align-items:center;gap:11px}
+#open{font-family:var(--sans);font-weight:700;font-size:calc(15px * var(--tz,1));color:var(--cream);background:var(--green);border-radius:40px;padding:.92em 1.9em;box-shadow:0 10px 22px -10px rgba(20,69,47,.7);transition:transform .2s ease,background .2s ease}
+#open em{font-family:var(--disp);font-style:italic;font-weight:500;font-size:1.1em;margin-left:.55em;padding-left:.6em;border-left:1px solid rgba(253,251,247,.45)}
+#open:active{transform:scale(.97)}
+@media (hover:hover){#open:hover{background:#0f3725}}
+.note{font-family:var(--sans);font-size:calc(12px * var(--tz,1));color:var(--soft)}
+
+/* ───────── 편지 ───────── */
+#letter{position:fixed;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity 1s ease .5s;scrollbar-width:thin;scrollbar-color:rgba(20,69,47,.35) transparent}
+body.open #letter{opacity:1;visibility:visible}
+.wrap{max-width:560px;margin:0 auto;padding:calc(var(--sat) + 20px) 24px 0}
+.hero{position:relative;padding-top:8px}
+.hero .mast{max-width:none;margin-right:50px}
+.kick{margin-top:22px;font-family:var(--disp);font-style:italic;font-weight:500;font-size:calc(clamp(58px,19vw,104px) * var(--tz,1));line-height:.86;color:var(--red);letter-spacing:-.02em}
+.kick b{display:block;font-family:var(--sans);font-style:normal;font-weight:900;font-size:.42em;line-height:1;letter-spacing:.05em;color:var(--green);margin-top:.28em}
+.portrait{position:relative;margin:18px 0 0;aspect-ratio:1/1;border-radius:999px 999px 10px 10px;background:var(--green);overflow:hidden;isolation:isolate}
+.portrait:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 38%,rgba(212,175,55,.42),rgba(212,175,55,0) 70%)}
+.portrait i{position:absolute;border-radius:50%;background:var(--gold);opacity:.5;filter:blur(1.5px)}
+.portrait img{position:absolute;left:50%;top:5%;width:108%;height:auto;transform:translateX(-50%);display:block}
+.portrait:after{content:"";position:absolute;inset:10px;border:1px solid rgba(212,175,55,.75);border-radius:999px 999px 4px 4px;pointer-events:none}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-family:var(--sans);font-size:calc(11.5px * var(--tz,1));color:var(--soft)}
+.title{margin-top:34px;font-family:var(--serif);font-weight:700;font-size:calc(clamp(27px,7.6vw,38px) * var(--tz,1));line-height:1.32;color:var(--ink);text-wrap:balance}
+.title em{display:block;margin-top:.5em;font-family:var(--disp);font-style:italic;font-weight:500;font-size:.66em;line-height:1.25;color:var(--green)}
+.body{padding:44px 0 0}
+.blk{padding:0 0 40px;display:grid;gap:14px}
+.blk+.blk{border-top:1px solid rgba(20,69,47,.16);padding-top:40px}
+.ko{font-size:calc(clamp(17px,4.6vw,19px) * var(--tz,1));line-height:1.86;font-weight:500;color:var(--ink)}
+.en{font-family:var(--sans);font-size:calc(clamp(13.5px,3.6vw,15px) * var(--tz,1));line-height:1.66;font-weight:400;color:#3F5A4C}
+.pull{margin:4px 0 44px;padding:30px 26px;background:var(--red);color:var(--cream);border-radius:10px}
+.pull p{font-family:var(--serif);font-weight:700;font-size:calc(clamp(21px,5.8vw,27px) * var(--tz,1));line-height:1.5;text-wrap:balance}
+.pull span{display:block;margin-top:.8em;font-family:var(--disp);font-style:italic;font-size:calc(clamp(16px,4.4vw,19px) * var(--tz,1));line-height:1.4;color:#FFE9D6}
+.fin{margin-top:8px;padding:44px 22px calc(var(--sab) + 90px);background:var(--green);color:var(--cream);text-align:center;border-radius:26px 26px 0 0}
+.fin .mc{font-family:var(--disp);font-style:italic;font-weight:500;font-size:calc(clamp(40px,12vw,62px) * var(--tz,1));line-height:1;color:var(--cream)}
+.fin .mc b{display:block;margin-top:.5em;font-family:var(--sans);font-style:normal;font-weight:800;font-size:.27em;letter-spacing:.16em;color:var(--gold)}
+.fin .love{margin-top:34px;font-size:calc(clamp(17px,4.6vw,19px) * var(--tz,1));font-weight:500}
+.fin .love em{display:block;margin-top:.3em;font-family:var(--disp);font-style:italic;font-size:.95em;color:#E8DDBF}
+/* 서명: 붓으로 쓰듯 한 글자씩 나타남 (스크립트가 안 돌면 그냥 보임) */
+#sign{display:block;width:max-content;max-width:100%;margin:26px auto 0;font-family:"GHand",var(--serif);font-weight:400;font-size:calc(clamp(44px,13vw,62px) * var(--tz,1));line-height:1.15;color:#FFF6DE;white-space:nowrap;transform:rotate(-4deg) skewX(-6deg)}
+#sign span{display:inline-block;white-space:pre}
+.js #sign span{clip-path:inset(-25% 105% -25% -10%)}
+.js #sign.on span{clip-path:inset(-25% -10% -25% -10%);transition:clip-path .5s cubic-bezier(.45,.05,.3,1);transition-delay:calc(var(--i) * .34s + .2s)}
+.sign-en{margin-top:10px;font-family:var(--sans);font-size:calc(12.5px * var(--tz,1));letter-spacing:.04em;color:#CFE0D3}
+#top{margin-top:38px;font-family:var(--sans);font-weight:700;font-size:calc(13px * var(--tz,1));color:var(--green);background:var(--cream);border-radius:40px;padding:.8em 1.5em}
+#top em{font-family:var(--disp);font-style:italic;font-weight:500;font-size:1.12em;margin-left:.5em}
+
+/* ───────── 버튼 ───────── */
+.fab{position:fixed;right:12px;z-index:7;width:42px;height:42px;border-radius:50%;display:none;place-items:center;color:var(--green);background:rgba(253,251,247,.86);box-shadow:0 0 0 1px rgba(20,69,47,.16)}
+body.open .fab{display:grid}
+#snd{top:calc(var(--sat) + 12px)} #auto{top:calc(var(--sat) + 62px)}
+.fab svg{width:19px;height:19px}
+#snd .off,#snd.muted .on{display:none} #snd.muted .off{display:block}
+#auto .go,#auto.paused .stop{display:none} #auto.paused .go{display:block}
+#share{position:fixed;left:0;right:0;bottom:calc(var(--sab) + 12px);z-index:8;display:none;justify-content:center;pointer-events:none}
+#share.on{display:flex}
+#kshare{pointer-events:auto;display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:calc(14px * var(--tz,1));font-weight:700;color:#191919;background:#FEE500;border-radius:14px;padding:12px 18px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#kshare svg{width:18px;height:18px}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 76px);transform:translateX(-50%);z-index:9;max-width:86vw;font-family:var(--sans);font-size:calc(13px * var(--tz,1));line-height:1.5;color:#fff;background:rgba(20,30,24,.94);padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.on{opacity:1}
+
+@media (min-width:900px){
+  .wrap{max-width:980px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:64px;align-items:start}
+  .hero{padding-bottom:30px}
+  .body{padding-top:120px}
+  .fin{grid-column:1/-1}
+  .kick{font-size:calc(96px * var(--tz,1))}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.sheen{animation:none}
+  .js #sign span,.js #sign.on span{clip-path:none;transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section id="cover" aria-label="표지">
+  <div class="mast" aria-hidden="true"><span>Holiday <b>Edition</b></span><span>2026 — 2027</span></div>
+  <div class="rig" id="rig" role="button" tabindex="0" aria-label="카드 열기">
+    <div class="card">
+      <div class="floor"></div><div class="edge"></div><div class="edge"></div>
+      <div class="face">
+        <div class="blockred"></div>
+        <svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1.5c1.3 9.8 7.400 15.900 17.200 17.200v2.600C27.400 22.600 21.300 28.700 20 38.500h0C18.700 28.700 12.600 22.600 2.800 21.300v-2.600C12.600 17.400 18.700 11.300 20 1.500z" fill="#D4AF37"/></svg>
+        <p class="merry" lang="en">Merry</p>
+        <p class="xmas" lang="en">CHRISTMAS</p>
+        <p class="hny" lang="en">&amp; Happy New Year</p>
+        <p class="from">감사한 마음을 담아<small lang="en">FROM PASTOR JOSEPH YANG</small></p>
+        <div class="rule"></div><div class="sheen"></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <button id="open" type="button">카드 열기<em lang="en">Open</em></button>
+    <p class="note">음악이 함께 나옵니다</p>
+  </div>
+</section>
+
+<main id="letter">
+  <div class="wrap">
+    <header class="hero">
+      <div class="mast" aria-hidden="true"><span>Holiday <b>Edition</b></span><span>Christmas 2026</span></div>
+      <p class="kick" lang="en">Thank<br>you<b>FOR THIS YEAR</b></p>
+      <div class="portrait">
+        <i style="left:9%;top:20%;width:30px;height:30px"></i><i style="left:20%;top:46%;width:14px;height:14px"></i><i style="right:10%;top:16%;width:22px;height:22px"></i><i style="right:19%;top:40%;width:36px;height:36px;opacity:.32"></i><i style="left:30%;top:10%;width:10px;height:10px"></i><i style="right:32%;top:8%;width:12px;height:12px"></i>
+        <img src="me.webp" width="900" height="764" alt="양주열 목사">
+      </div>
+      <p class="cap"><span>양주열 목사</span><span lang="en">Pastor Joseph J. Yang</span></p>
+      <h1 class="title">한 해의 감사를 전합니다<em lang="en">With gratitude, as the year comes to a close</em></h1>
+    </header>
+
+    <div class="body">
+      <section class="blk">
+        <p class="ko">2026년 한 해가 이제 며칠 남지 않았습니다. 2027년이 새롭게 다가옵니다.</p>
+        <p class="en" lang="en">Only a few days of 2026 remain, and 2027 is on its way.</p>
+      </section>
+      <section class="blk">
+        <p class="ko">2026년을 돌아보면 어려웠던 순간에도, 힘들었던 순간에도 늘 하나님이 보내 주신 많은 분들이 계셨던 것 같습니다. 그분들이 계셨기 때문에 여기까지 올 수 있었습니다. 진심으로 감사드립니다.</p>
+        <p class="en" lang="en">Looking back on 2026, even in the difficult and weary moments, there were always people God had sent. Because of them, I was able to come this far. Thank you, sincerely.</p>
+      </section>
+      <section class="blk">
+        <p class="ko">올 한 해 기쁜 일도 있으셨겠지만 마음 아프고 지치는 날도 있으셨을 것 같습니다. 그 모든 날에 예수님이 함께 계셨고, 지금도 함께 계신다는 것이 위로가 되시기를 바랍니다.</p>
+        <p class="en" lang="en">This year surely held joys, and also days of heartache and weariness. I hope it comforts you that Jesus was with you through every one of those days, and is with you now.</p>
+      </section>
+      <div class="pull">
+        <p>우리에게 오신 예수님이 새해의 길도 함께 걸어 주실 것을 믿습니다.</p>
+        <span lang="en">I believe that Jesus, who came to us, will walk the road of the new year with us too.</span>
+      </div>
+      <section class="blk">
+        <p class="ko">새해에 어떤 일이 있을지는 알 수 없지만, 그래서 다시 용기를 내고 새 소망으로 2027년을 시작하셨으면 좋겠습니다.</p>
+        <p class="en" lang="en">We cannot know what the new year holds. Even so, I hope you will take courage again and begin 2027 with new hope.</p>
+      </section>
+      <section class="blk">
+        <p class="ko">새해에도 늘 강건하시고, 가정과 하시는 모든 일 위에 하나님의 은혜와 평강이 가득하시기를 기도합니다.</p>
+        <p class="en" lang="en">I pray that you stay in good health, and that God's grace and peace fill your home and everything you do.</p>
+      </section>
+    </div>
+
+    <footer class="fin" id="fin">
+      <p class="mc" lang="en">Merry Christmas<b>&amp; HAPPY NEW YEAR</b></p>
+      <p class="love">감사하고 축복합니다.<em lang="en">With gratitude and blessings,</em></p>
+      <p id="sign" aria-label="양주열 목사 올림">양주열 목사 올림</p>
+      <p class="sign-en" lang="en">Pastor Joseph J. Yang</p>
+      <button id="top" type="button">처음으로<em lang="en">Back to top</em></button>
+    </footer>
+  </div>
+</main>
+
+<button id="snd" class="fab" type="button" aria-label="소리 켜기/끄기">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.6 7.6 0 0 1 0 11"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
+<button id="auto" class="fab" type="button" aria-label="저절로 내려가기 멈춤/다시 시작" aria-pressed="true">
+  <svg class="stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6.5v11M15 6.5v11"/></svg>
+  <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"/></svg>
+</button>
+<div id="share"><button type="button" id="kshare"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3.5C6.8 3.5 2.5 6.8 2.5 10.9c0 2.600 1.800 4.900 4.400 6.200l-.9 3.400c-.1.300.2.500.5.400l4-2.600c.5.1 1 .1 1.500.1 5.200 0 9.500-3.300 9.500-7.500S17.200 3.500 12 3.500z"/></svg>카카오톡으로 보내기</button></div>
+<div id="toast"></div>
+<i id="tz" aria-hidden="true">H</i>
+<audio id="bgm" src="bgm.mp3" loop preload="auto" playsinline></audio>
+
+<script>
+(function () {
+'use strict';
+document.documentElement.classList.add('js');
+var VER = 1;
+var KAKAO_KEY = '466a37b0adbe964cb00bb586a67b2444';
+var KAKAO_SDK = { src: 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js', integrity: 'sha384-BGX7Wb16GmRFagri4bLJV2DgipVZaU2AI812GZtHtHzzDQJnfHasDXN5houxv45w' };
+var CARD_URL = 'https://jyy20423-cloud.github.io/Lift/greeting/';
+var $ = function (id) { return document.getElementById(id); };
+var qs = new URLSearchParams(location.search);
+var letter = $('letter'), bgm = $('bgm'), rig = $('rig'), cv = $('fx'), ctx = cv.getContext('2d');
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W = 0, H = 0, DPR = 1, started = false, T = 0;
+
+/* 글자 크기 맞춤: 브라우저가 글자만 키웠으면 커진 만큼 줄임 */
+var tzEl = $('tz'), tzK = 1;
+function textZoom() {
+  var k = 1;
+  try { k = Math.max(parseFloat(getComputedStyle(tzEl).fontSize) / 100 || 1, tzEl.getBoundingClientRect().height / 100 || 1); } catch (e) {}
+  if (!(k > .2 && k < 6) || Math.abs(k - 1) < .03) k = 1;
+  if (Math.abs(k - tzK) < .01) return;
+  tzK = k;
+  if (k === 1) document.documentElement.style.removeProperty('--tz'); else document.documentElement.style.setProperty('--tz', (1 / k).toFixed(4));
+}
+textZoom(); window.addEventListener('load', textZoom); [300, 1000, 2500, 6000].forEach(function (t) { setTimeout(textZoom, t); });
+if (window.ResizeObserver) new ResizeObserver(textZoom).observe(tzEl);
+
+/* ───────── 색종이 ───────── */
+var bits = [], COLORS = ['#D93829', '#14452F', '#D4AF37', '#D4AF37', '#E9B9A8'];
+function size() {
+  W = innerWidth; H = innerHeight; DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+function bit(burst) {
+  var s = 3 + Math.random() * 5;
+  return { x: Math.random() * W, y: burst ? H * (.3 + Math.random() * .3) : -20 - Math.random() * H, vx: burst ? (Math.random() - .5) * 420 : (Math.random() - .5) * 14, vy: burst ? -160 - Math.random() * 380 : 16 + Math.random() * 26,
+    s: s, r: Math.random() * 6.28, vr: (Math.random() - .5) * 3, c: COLORS[(Math.random() * COLORS.length) | 0], round: Math.random() < .45, ph: Math.random() * 6.28, burst: !!burst, life: 1 };
+}
+function initBits() { bits = []; var n = still ? 0 : Math.round(Math.min(34, W * H / 26000)); for (var i = 0; i < n; i++) bits.push(bit(false)); }
+function burst() { if (still) return; for (var i = 0; i < 70; i++) { var b = bit(true); b.x = W * (.25 + Math.random() * .5); bits.push(b); } }
+function draw(dt) {
+  ctx.clearRect(0, 0, W, H);
+  for (var i = bits.length - 1; i >= 0; i--) {
+    var b = bits[i];
+    if (b.burst) { b.vy += 520 * dt; b.vx *= (1 - 1.2 * dt); b.life -= dt * .42; if (b.life <= 0 || b.y > H + 30) { bits.splice(i, 1); continue; } }
+    b.x += (b.vx + Math.sin(T * .8 + b.ph) * 10) * dt; b.y += b.vy * dt; b.r += b.vr * dt;
+    if (!b.burst && b.y > H + 20) { b.y = -20; b.x = Math.random() * W; }
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.globalAlpha = (b.burst ? Math.min(1, b.life * 2) : .5) * (started && !b.burst ? .55 : 1); ctx.fillStyle = b.c;
+    if (b.round) { ctx.beginPath(); ctx.arc(0, 0, b.s * .5, 0, 6.2832); ctx.fill(); } else ctx.fillRect(-b.s * .5, -b.s * .22 * Math.abs(Math.cos(T * 2 + b.ph)) - .6, b.s, b.s * .44 * Math.abs(Math.cos(T * 2 + b.ph)) + 1.2);
+    ctx.restore();
+  }
+}
+
+/* ───────── 저절로 천천히 내려가기 ───────── */
+var auto = { on: !still, at: 1e15, hold: 0, v: 0, pos: -1, top: -1, finger: false, done: false }, autoBtn = $('auto');
+function autoMark() { autoBtn.classList.toggle('paused', !auto.on); autoBtn.setAttribute('aria-pressed', auto.on ? 'true' : 'false'); }
+function autoHold(ms) { var t = performance.now() + ms; if (t > auto.hold) auto.hold = t; auto.v = 0; auto.pos = -1; if (letter.style.transform) letter.style.transform = ''; }
+function autoScroll(dt, now) {
+  if (!started || !auto.on || auto.done || auto.finger || now < auto.at || now < auto.hold) return;
+  var max = letter.scrollHeight - H, r = window.devicePixelRatio || 1, snap, top;
+  if (max <= 0) return;
+  if (auto.pos < 0) auto.pos = letter.scrollTop;
+  auto.v += (Math.max(24, Math.min(40, H * .042)) - auto.v) * Math.min(1, dt * 1.1);
+  auto.pos = Math.min(max, auto.pos + auto.v * dt);
+  snap = Math.round(auto.pos * r) / r; top = Math.floor(snap + 1e-4);
+  if (top !== auto.top) { auto.top = top; letter.scrollTop = top; }
+  letter.style.transform = 'translate3d(0,' + (top - snap).toFixed(3) + 'px,0)';
+  if (auto.pos >= max) { auto.done = true; letter.style.transform = ''; }
+}
+/* 서명: 화면에 들어오면 한 글자씩 써짐 */
+var signEl = $('sign'), signed = false;
+(function () { var t = signEl.textContent, i; signEl.textContent = ''; for (i = 0; i < t.length; i++) { var s = document.createElement('span'); s.textContent = t[i]; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); signEl.appendChild(s); } })();
+function checkSign() { if (signed || !started) return; var r = signEl.getBoundingClientRect(); if (r.top < H * .82 && r.bottom > 0) { signed = true; signEl.classList.add('on'); } }
+
+var last = 0;
+function loop(now) {
+  var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; T += dt;
+  autoScroll(dt, now); draw(dt); checkSign();
+  requestAnimationFrame(loop);
+}
+
+/* ───────── 카드 열기 ───────── */
+function play() { var pr = bgm.play(); if (pr && pr.catch) pr.catch(function () {}); }
+function openCard() {
+  if (started) return; started = true; play(); auto.at = performance.now() + 7000;
+  document.body.classList.add('opening'); burst();
+  setTimeout(function () { document.body.classList.add('open'); letter.scrollTop = 0; }, 520);
+}
+rig.addEventListener('click', openCard); $('open').addEventListener('click', openCard);
+document.addEventListener('keydown', function (e) {
+  if (!started && (e.key === 'Enter' || e.key === ' ')) openCard();
+  else if (started && /^(Arrow|Page|Home|End| $)/.test(e.key)) autoHold(2600);
+});
+function tilt(e) {
+  if (started) return;
+  var p = e.touches ? e.touches[0] : e, x = p.clientX / W - .5, y = p.clientY / H - .5;
+  rig.style.setProperty('--ry', (x * 30).toFixed(2) + 'deg'); rig.style.setProperty('--rx', (-y * 18).toFixed(2) + 'deg');
+}
+window.addEventListener('pointermove', tilt, { passive: true }); window.addEventListener('touchmove', tilt, { passive: true });
+
+letter.addEventListener('scroll', function () {
+  var y = letter.scrollTop, max = letter.scrollHeight - H;
+  if (Math.abs(y - auto.top) > 1.5) autoHold(2600);
+  if (auto.done && y < max - 40) auto.done = false;
+}, { passive: true });
+letter.addEventListener('touchstart', function () { auto.finger = true; autoHold(0); }, { passive: true });
+['touchend', 'touchcancel'].forEach(function (n) { letter.addEventListener(n, function (e) { if (!e.touches || !e.touches.length) { auto.finger = false; autoHold(2600); } }, { passive: true }); });
+letter.addEventListener('wheel', function () { autoHold(2600); }, { passive: true });
+autoBtn.addEventListener('click', function () {
+  auto.on = !auto.on; autoMark();
+  if (auto.on) { auto.hold = 0; auto.at = Math.min(auto.at, performance.now() + 300); auto.pos = -1; if (auto.done) { auto.done = false; letter.scrollTo({ top: 0, behavior: 'smooth' }); autoHold(5000); } }
+  else { auto.v = 0; letter.style.transform = ''; }
+});
+autoMark();
+$('top').addEventListener('click', function () { autoHold(5200); letter.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('snd').addEventListener('click', function () { bgm.muted = !bgm.muted; this.classList.toggle('muted', bgm.muted); if (!bgm.muted && bgm.paused) play(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) bgm.pause(); else if (started && !bgm.muted) play(); });
+var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { size(); initBits(); }, 150); });
+
+/* ───────── 카카오톡으로 보내기 (주소 끝에 ?share 를 붙였을 때만 보임) ───────── */
+function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 4200); }
+if (qs.has('share') && KAKAO_KEY) {
+  $('share').classList.add('on');
+  var sc = document.createElement('script'); sc.src = KAKAO_SDK.src; sc.integrity = KAKAO_SDK.integrity; sc.crossOrigin = 'anonymous';
+  sc.onload = function () { try { if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_KEY); } catch (e) {} };
+  document.head.appendChild(sc);
+  $('kshare').addEventListener('click', function () {
+    if (!window.Kakao || !window.Kakao.isInitialized()) { toast('카카오 연결을 준비하는 중입니다. 잠시 뒤 다시 눌러 주세요.'); return; }
+    var link = { mobileWebUrl: CARD_URL + '?v=' + VER, webUrl: CARD_URL + '?v=' + VER };
+    try {
+      window.Kakao.Share.sendDefault({ objectType: 'feed', content: { title: '양주열 목사의 성탄 인사', description: '한 해의 감사를 전합니다', imageUrl: CARD_URL + 'og.jpg', imageWidth: 1200, imageHeight: 630, link: link }, buttons: [{ title: '카드 열기', link: link }] });
+    } catch (e) { toast('보내기를 열지 못했습니다. 다시 시도해 주세요.'); }
+  });
+}
+
+/* 새 판이 올라왔으면 새 판으로 다시 엶 — 카드를 열기 전에만 */
+try {
+  fetch('ver.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    var v = parseInt(t, 10);
+    if (v > VER && !started && qs.get('u') !== String(v)) { qs.set('u', v); location.replace(location.pathname + '?' + qs.toString()); }
+  }).catch(function () {});
+} catch (e) {}
+
+size(); initBits(); requestAnimationFrame(loop);
+window.__card = { open: openCard, info: function () { return { started: started, y: letter.scrollTop, bits: bits.length, tz: tzK }; } };
+})();
+</script>
+</body>
+</html>
